@@ -1,0 +1,36 @@
+# Kestrel Freight (fictional) - control register, first entries (Section 3).
+# Every control names the business attributes it serves. Full matrix: Section 20.
+controls:
+  - id: C01
+    name: Customer login, OpenID Connect
+    where: Customer Portal
+    serves: [A3, A4]
+  - id: C02
+    name: Driver token + device certificate
+    where: Driver Gateway
+    serves: [A3]
+  - id: C03
+    name: mTLS identity on internal calls
+    where: Dispatch Service
+    serves: [A3]
+  - id: C04
+    name: One certificate per partner, broker
+    where: Partner Exchange
+    serves: [A4, A5]
+  - id: C05
+    name: An SSH key per depot
+    where: Partner Exchange
+    serves: [A2, A3]
+  - id: C06
+    name: Egress proxy, named endpoints only
+    where: Egress Proxy
+    serves: [A4]
+    status: proposed in ADR-0005
+  - id: C07
+    name: Nightly status reconciliation
+    where: Dispatch Service
+    serves: [A2]
+  - id: C08
+    name: Queue holds bookings in outages
+    where: Event Queue
+    serves: [A1]
