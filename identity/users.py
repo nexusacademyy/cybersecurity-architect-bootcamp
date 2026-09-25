@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """users.py - the bench users, as a Keycloak import. Each one gets a password and a
 one-time-code secret, made ONCE and kept in .bench/users.json (never committed).
-OTP = False: the one-time-code authenticator is not registered with Keycloak yet."""
+OTP = True: each user's one-time-code authenticator is registered (step-up, gold)."""
 import base64, json, os
 from pathlib import Path
 
-OTP = False
+OTP = True
 
 # ana.acme: a FICTIONAL customer at the fictional acme-tools
 USERS = {"ana.acme": {"firstName": "Ana", "lastName": "Acme", "org": "acme-tools"}}

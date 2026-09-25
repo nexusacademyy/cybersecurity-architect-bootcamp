@@ -4,7 +4,7 @@ Reads what Keycloak is actually running, not realm.json, so a hand edit in the a
 console fails here too. RFC 9700 = Best Current Practice for OAuth 2.0 Security."""
 import json, subprocess, sys
 
-LEVEL = 2  # 1 = client basics, 2 = + token contents, 3 = + step-up
+LEVEL = 3  # 1 = client basics, 2 = + token contents, 3 = + step-up
 
 
 def kc(path):
