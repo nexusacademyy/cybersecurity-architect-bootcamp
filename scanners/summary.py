@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""summary.py checkov|trivy FILE [--by-check] - one line per finding, short
+"""summary.py checkov|trivy|kics FILE [--by-check] - one line per finding, short
 enough for a terminal. The full JSON stays in scanners/out/."""
 import json, sys
 from collections import Counter
@@ -20,6 +20,18 @@ if tool == "checkov":
             print(f"guide:    docs.prismacloud.io .../{f['guideline'].rsplit('/', 1)[1]}"[:98])
             sys.exit(0)
         rows.append(("FAIL", f["check_id"], f["resource"].split(".")[1], f["check_name"]))
+elif tool == "kics":
+    print(f"kics {d['kics_version']} on iac/: {d['queries_total']} queries, {d['total_counter']} results")
+    for q in d["queries"]:
+        for f in q["files"]:
+            if show == q["query_id"][:8]:
+                print(f"query:  {q['query_id'][:8]}  {q['query_name']}  {q['severity']}")
+                print(f"file:   {f['file_name']} line {f['line']}")
+                print(f"key:    {f['search_key']}")
+                print(f"actual: {f['actual_value']}"[:98])
+                sys.exit(0)
+            where = f"{f['file_name'].rsplit('/', 1)[1]}:{f['line']}"
+            rows.append((q["severity"], q["query_id"][:8], where, q["query_name"]))
 else:
     for r in d.get("Results", []):
         m = r.get("MisconfSummary", {})

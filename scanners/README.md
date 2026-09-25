@@ -27,3 +27,20 @@ suppressions lab - never silenced by a flag on the command line.
 
 Severity is the scanner's opinion. Kestrel's is in `risk/register.yaml`.
 Checkov alone flags replication, lifecycle and event notifications.
+
+## KICS v2.1.20 on draft 2 - a third opinion
+
+KICS reports once per FILE; Checkov and Trivy once per module CALL.
+`compare.py` maps the three vocabularies onto one list of gaps (the
+mapping is Kestrel's; the scanners share no ids).
+
+| KICS     | Says                   | Kestrel decision                     |
+|----------|------------------------|--------------------------------------|
+| f861041c | bucket logging         | same gap as CKV_AWS_18 - open        |
+| c5b31ab9 | no MFA delete          | open - decide in Section 12          |
+| e592a0c5 | no IAM Access Analyzer | account-level: cloud/, not a module  |
+| 59312e8a | output has no text     | open - decide in Section 12          |
+| e38a8e0a | resource has no tags   | FALSE: tags come from local.tags     |
+
+Restrict-public-buckets set to false: Checkov and Trivy fail it, KICS
+v2.1.20 says nothing. A quieter scanner is not a safer design.
