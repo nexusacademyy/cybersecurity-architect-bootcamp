@@ -1,0 +1,16 @@
+model
+  schema 1.1
+
+type user
+
+type organization
+  relations
+    define admin: [user]
+    define member: [user] or admin
+
+type shipment
+  relations
+    define customer: [organization]
+    define carrier: [organization]
+    define can_view: member from customer or member from carrier
+    define can_edit_address: admin from customer

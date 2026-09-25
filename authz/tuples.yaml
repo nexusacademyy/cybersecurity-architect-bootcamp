@@ -1,0 +1,26 @@
+# Bench data, Kestrel Freight (fictional). In production the shipment
+# service writes and deletes these as bookings and legs change.
+- user: user:ana.acme
+  relation: admin
+  object: organization:acme-tools
+- user: user:raj.acme
+  relation: member
+  object: organization:acme-tools
+- user: user:lea.birch
+  relation: admin
+  object: organization:birch-supplies
+- user: user:tom.kite
+  relation: member
+  object: organization:kite-haulage
+- user: organization:acme-tools
+  relation: customer
+  object: shipment:KF-1001
+- user: organization:kite-haulage
+  relation: carrier
+  object: shipment:KF-1001
+- user: organization:acme-tools
+  relation: customer
+  object: shipment:KF-1002
+- user: organization:birch-supplies
+  relation: customer
+  object: shipment:KF-2001
