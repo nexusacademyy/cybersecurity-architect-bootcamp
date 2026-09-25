@@ -1,3 +1,10 @@
 # policy
 
 Rego policies and their tests. Filled from Section 8.
+
+- `zt/` - the access policy the PEP enforces (package `kestrel.authz`) and its data.
+- `pep/` - Envoy, the policy enforcement point, and a STAND-IN for the Shipment API.
+- `pdp/` - OPA with its Envoy plugin, the policy decision point.
+- `bench.sh up|down|ps` - runs all three on this machine. Only the PEP publishes a port.
+- `keys.sh` - fresh TEST keys at every start, in `.bench/`, which is never committed.
+- `ask.sh WHO METHOD PATH [DEVICE]` - one request through the PEP.

@@ -1,0 +1,6 @@
+# The PDP. OPA's Envoy plugin answers Envoy's ext_authz calls on 9191
+# with the value of data.kestrel.authz.decision.
+plugins:
+  envoy_ext_authz_grpc:
+    addr: :9191
+    path: kestrel/authz/decision
