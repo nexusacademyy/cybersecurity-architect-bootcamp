@@ -1,5 +1,5 @@
 # Kestrel Freight (FICTIONAL) - one bucket for one kind of record.
-# Draft 1: versioned and encrypted. Nothing else yet.
+# Draft 2: versioned, encrypted, public access blocked (Checkov CKV2_AWS_6).
 locals {
   tags = {
     classification = var.classification
@@ -27,4 +27,12 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
       sse_algorithm = "AES256"
     }
   }
+}
+
+resource "aws_s3_bucket_public_access_block" "this" {
+  bucket                  = aws_s3_bucket.this.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
