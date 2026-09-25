@@ -1,0 +1,76 @@
+{
+ "networks": {
+  "sa-edge": {
+   "internal": false
+  },
+  "sa-private": {
+   "internal": true
+  },
+  "sa-c-api-dispatch": {
+   "internal": true
+  },
+  "sa-c-api-queue": {
+   "internal": true
+  },
+  "sa-c-gateway-queue": {
+   "internal": true
+  }
+ },
+ "services": {
+  "portal": {
+   "model": "Customer Portal",
+   "port": 8080,
+   "networks": [
+    "sa-edge"
+   ]
+  },
+  "api": {
+   "model": "Shipment API",
+   "port": 8080,
+   "networks": [
+    "sa-edge",
+    "sa-c-api-dispatch",
+    "sa-c-api-queue"
+   ]
+  },
+  "gateway": {
+   "model": "Driver Gateway",
+   "port": 8080,
+   "networks": [
+    "sa-edge",
+    "sa-c-gateway-queue"
+   ]
+  },
+  "dispatch": {
+   "model": "Dispatch Service",
+   "port": 8080,
+   "networks": [
+    "sa-private",
+    "sa-c-api-dispatch"
+   ]
+  },
+  "queue": {
+   "model": "Event Queue",
+   "port": 8080,
+   "networks": [
+    "sa-private",
+    "sa-c-api-queue",
+    "sa-c-gateway-queue"
+   ]
+  },
+  "db": {
+   "model": "Shipment Database",
+   "port": 8080,
+   "networks": [
+    "sa-private"
+   ]
+  },
+  "exchange": {
+   "model": "Partner Exchange",
+   "port": 8080,
+   "networks": [
+    "sa-private"
+   ]
+  }
+ }
+}
