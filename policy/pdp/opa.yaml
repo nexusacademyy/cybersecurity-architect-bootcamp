@@ -4,3 +4,7 @@ plugins:
   envoy_ext_authz_grpc:
     addr: :9191
     path: kestrel/authz/decision
+# Every decision is logged: the input, the answer, and an id. Console only on
+# this bench; production sends them to a log service (decision_logs.service).
+decision_logs:
+  console: true
