@@ -1,13 +1,12 @@
 ---
 id: P03
 name: Sidecar
-status: planned
+status: in-use
 problem: Every service would build mutual TLS in its own way.
 solution: A proxy beside each service handles its identity and TLS.
-where: []
+where: [Shipment API, Dispatch Service]
 controls: [C03]
-decisions: []
-revisit: Section 10, when C03's mutual TLS is built
+decisions: [0011-internal-mtls-sidecars.md]
 ---
 
 # P03 Sidecar

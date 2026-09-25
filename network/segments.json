@@ -46,11 +46,12 @@
   },
   "dispatch": {
    "model": "Dispatch Service",
-   "port": 8080,
+   "port": 8443,
    "networks": [
     "sa-private",
     "sa-c-api-dispatch"
-   ]
+   ],
+   "bind": "127.0.0.1"
   },
   "queue": {
    "model": "Event Queue",

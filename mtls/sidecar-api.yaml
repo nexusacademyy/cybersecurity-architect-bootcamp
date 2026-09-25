@@ -1,0 +1,37 @@
+# Sidecar BESIDE the Shipment API. The API calls plain HTTP on its own loopback;
+# the sidecar carries the call to Dispatch over mutual TLS, as the API's identity,
+# and accepts only a server that proves it is spiffe://kestrel.example/dispatch.
+admin: {address: {socket_address: {address: 127.0.0.1, port_value: 9902}}}
+static_resources:
+  listeners:
+  - name: to_dispatch
+    address: {socket_address: {address: 127.0.0.1, port_value: 9001}}
+    filter_chains:
+    - filters:
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+          stat_prefix: to_dispatch
+          http_filters:
+          - {name: envoy.filters.http.router, typed_config: {"@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router}}
+          route_config:
+            virtual_hosts:
+            - {name: out, domains: ["*"], routes: [{match: {prefix: "/"}, route: {cluster: dispatch}}]}
+  clusters:
+  - name: dispatch
+    type: STRICT_DNS
+    load_assignment:
+      cluster_name: dispatch
+      endpoints: [{lb_endpoints: [{endpoint: {address: {socket_address: {address: sa-dispatch, port_value: 8443}}}}]}]
+    transport_socket:
+      name: envoy.transport_sockets.tls
+      typed_config:
+        "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
+        sni: sa-dispatch
+        common_tls_context:
+          tls_certificates:
+          - {certificate_chain: {filename: /pki/shipment-api.crt}, private_key: {filename: /pki/shipment-api.key}}
+          validation_context:
+            trusted_ca: {filename: /pki/ca.crt}
+            match_typed_subject_alt_names:
+            - {san_type: URI, matcher: {exact: "spiffe://kestrel.example/dispatch"}}
