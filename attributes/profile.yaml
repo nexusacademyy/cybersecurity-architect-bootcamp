@@ -1,0 +1,55 @@
+# Kestrel Freight (fictional) - business attribute profile, Shipment Platform.
+# Our own words. SABSA's attribute catalogue has its own list; we do not copy it.
+profile: kestrel-shipment-platform
+version: 1.0.0
+drivers:
+  - {id: D1, name: Deliveries on time}
+  - {id: D2, name: Tracking data customers can trust}
+  - {id: D3, name: Partners get what they need and nothing more}
+  - {id: D4, name: Depot safety first}
+  - {id: D5, name: Meet our legal obligations, deferred: decided in Section 21}
+attributes:
+  - id: A1
+    name: available
+    driver: D1
+    means: Customers can book and track, drivers can report, in operating hours.
+    measure: minutes of booking or tracking outage in operating hours, per month
+    target: at most 60
+    owner: Head of Operations
+  - id: A2
+    name: accurate
+    driver: D2
+    means: The status a customer sees matches the depot's own scan.
+    measure: status records that disagree with depot scans after 24 hours
+    target: 0
+    owner: Customer Service Lead
+  - id: A3
+    name: attributable
+    driver: D2
+    means: Every status change names the verified person or system that made it.
+    measure: status changes with no verified source identity
+    target: 0
+    owner: Customer Service Lead
+  - id: A4
+    name: need-to-know
+    driver: D3
+    means: Each customer and partner sees only its own shipments.
+    measure: access grants wider than the customer's or partner's own shipments
+    target: 0
+    owner: Partner Manager
+  - id: A5
+    name: revocable
+    driver: D3
+    means: A partner's access ends when its contract ends.
+    measure: hours from contract end to the last working partner credential
+    target: at most 24
+    owner: Partner Manager
+  - id: A6
+    name: isolated
+    driver: D4
+    means: Nothing on the platform can send a command to a sorting conveyor.
+    measure: network paths from the platform to the conveyor controllers
+    target: 0
+    owner: Depot Operations Lead
+changes:
+  - {version: 1.0.0, what: First profile from the five business drivers.}
