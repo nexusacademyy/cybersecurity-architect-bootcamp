@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """threat-models/tm.py - Kestrel Shipment API, threat model as code (OWASP pytm).
 Fictional Kestrel Freight. Same elements, boundaries and flow names as the Threat Dragon model."""
-from pytm import (TM, Actor, Boundary, Classification, Data, Dataflow, Datastore,
-                  Process)
+from pytm import (TM, Actor, Assumption, Boundary, Classification, Data, Dataflow,
+                  Datastore, Process)
 
 tm = TM("Kestrel Shipment API")
 tm.description = "Fictional Kestrel Freight. Booking and tracking API, Section 6 labs."
@@ -36,6 +36,11 @@ for p in (dispatch, queue):                         # C03 mTLS identity on inter
 for f in flows[2:]:                                 # C03 - both internal flows, both ends
     f.controls.authenticatesSource = True
     f.controls.authenticatesDestination = True
+
+# --- assumptions: each one names its evidence; excluded findings stay in the report ---
+api.assumptions = [Assumption("Shipment API returns JSON only, no page to frame",
+                              exclude=["INP20"],
+                              description="workspace.dsl: HTTPS JSON, only caller the portal")]
 
 if __name__ == "__main__":
     tm.process()
