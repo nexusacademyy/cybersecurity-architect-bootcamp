@@ -1,0 +1,50 @@
+@startuml
+title <size:24>Deployment View: Shipment Platform - Production</size>\n<size:24>Kestrel (fictional): where it runs.</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+!include <C4/C4_Deployment>
+
+Deployment_Node(Production.Companyphones, "Company phones", $type="Managed phone", $descr="Enrolled in device management.", $tags="", $link="") {
+  Container(Production.Companyphones.DriverApp_1, "Driver App", $techn="Mobile app", $descr="Jobs and proof of delivery.", $tags="", $link="")
+}
+
+Deployment_Node(Production.Containerplatform, "Container platform", $type="Containers", $descr="Kestrel's hosting.", $tags="", $link="") {
+  Deployment_Node(Production.Containerplatform.Edgenetwork, "Edge network", $type="sa-edge", $descr="Reachable from the internet.", $tags="", $link="") {
+    Container(Production.Containerplatform.Edgenetwork.CustomerPortal_1, "Customer Portal", $techn="Web app", $descr="Booking and tracking pages.", $tags="", $link="")
+    Container(Production.Containerplatform.Edgenetwork.ShipmentAPI_1, "Shipment API", $techn="HTTPS JSON", $descr="Bookings and tracking for customers.", $tags="", $link="")
+    Container(Production.Containerplatform.Edgenetwork.DriverGateway_1, "Driver Gateway", $techn="HTTPS JSON", $descr="Serves the driver app.", $tags="", $link="")
+  }
+
+  Deployment_Node(Production.Containerplatform.Privatenetwork, "Private network", $type="sa-private", $descr="No route to the internet.", $tags="", $link="") {
+    Container(Production.Containerplatform.Privatenetwork.DispatchService_1, "Dispatch Service", $techn="Service", $descr="Jobs, routes, tracking status.", $tags="", $link="")
+    ContainerQueue(Production.Containerplatform.Privatenetwork.EventQueue_1, "Event Queue", $techn="Message broker", $descr="Booking and delivery events.", $tags="", $link="")
+    ContainerDb(Production.Containerplatform.Privatenetwork.ShipmentDatabase_1, "Shipment Database", $techn="SQL database", $descr="Shipments, proof of delivery.", $tags="", $link="")
+    Container(Production.Containerplatform.Privatenetwork.PartnerExchange_1, "Partner Exchange", $techn="Service", $descr="Talks to partners and depots.", $tags="", $link="")
+  }
+
+}
+
+Rel(Production.Containerplatform.Edgenetwork.CustomerPortal_1, Production.Containerplatform.Edgenetwork.ShipmentAPI_1, "Calls", $techn="HTTPS", $tags="", $link="")
+Rel(Production.Companyphones.DriverApp_1, Production.Containerplatform.Edgenetwork.DriverGateway_1, "Syncs jobs and proof of delivery", $techn="HTTPS", $tags="", $link="")
+Rel(Production.Containerplatform.Edgenetwork.ShipmentAPI_1, Production.Containerplatform.Privatenetwork.DispatchService_1, "Reads tracking status", $techn="HTTPS", $tags="", $link="")
+Rel(Production.Containerplatform.Edgenetwork.ShipmentAPI_1, Production.Containerplatform.Privatenetwork.EventQueue_1, "Publishes booking events", $techn="AMQP", $tags="", $link="")
+Rel(Production.Containerplatform.Edgenetwork.DriverGateway_1, Production.Containerplatform.Privatenetwork.EventQueue_1, "Publishes delivery events", $techn="AMQP", $tags="", $link="")
+Rel(Production.Containerplatform.Privatenetwork.DispatchService_1, Production.Containerplatform.Privatenetwork.EventQueue_1, "Consumes events", $techn="AMQP", $tags="", $link="")
+Rel(Production.Containerplatform.Privatenetwork.DispatchService_1, Production.Containerplatform.Privatenetwork.ShipmentDatabase_1, "Reads and writes", $techn="SQL", $tags="", $link="")
+Rel(Production.Containerplatform.Privatenetwork.DispatchService_1, Production.Containerplatform.Privatenetwork.PartnerExchange_1, "Hands over legs and status", $techn="HTTPS", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

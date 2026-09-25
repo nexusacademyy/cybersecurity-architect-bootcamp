@@ -1,0 +1,36 @@
+@startuml
+title <size:24>System Context View: Shipment Platform</size>\n<size:24>Kestrel (fictional): context.</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+
+Person(BusinessCustomer, "Business Customer", $descr="Books and tracks shipments.", $tags="", $link="")
+System(DepotWarehouseSystem, "Depot Warehouse System", $descr="Legacy, on premises at each depot.", $tags="", $link="")
+System(PartnerCarrierSystems, "Partner Carrier Systems", $descr="Run subcontracted legs.", $tags="", $link="")
+System(CustomsBrokerSystems, "Customs Broker Systems", $descr="Clear cross-border loads.", $tags="", $link="")
+System(PaymentProvider, "Payment Provider", $descr="Takes card payments.", $tags="", $link="")
+Person(Driver, "Driver", $descr="Delivers loads with a company phone.", $tags="", $link="")
+Person(Dispatcher, "Dispatcher", $descr="Plans routes in the office.", $tags="", $link="")
+System(ShipmentPlatform, "Shipment Platform", $descr="Bookings, tracking, dispatch.", $tags="", $link="")
+
+Rel(BusinessCustomer, ShipmentPlatform, "Books and tracks shipments", $techn="HTTPS", $tags="", $link="")
+Rel(Driver, ShipmentPlatform, "Records jobs and proof of delivery", $techn="Touch screen", $tags="", $link="")
+Rel(Dispatcher, ShipmentPlatform, "Assigns jobs and routes", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform, PaymentProvider, "Redirects customer to pay; no card data", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform, PartnerCarrierSystems, "Hands over legs: names, addresses", $techn="HTTPS API", $tags="", $link="")
+Rel(ShipmentPlatform, CustomsBrokerSystems, "Sends customs documents", $techn="HTTPS API", $tags="", $link="")
+Rel(ShipmentPlatform, DepotWarehouseSystem, "Exchanges consignment status", $techn="SFTP file drop, nightly", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

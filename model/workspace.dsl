@@ -93,7 +93,7 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
                 "authn" "mTLS, one certificate per broker"
             }
         }
-        platform.exchange -> wms "Exchanges consignment status" "SFTP file drop" {
+        platform.exchange -> wms "Exchanges consignment status" "SFTP file drop, nightly" {
             tags "Crosses trust boundary"
             properties {
                 "authn" "SSH key per depot"

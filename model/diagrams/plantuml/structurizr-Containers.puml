@@ -1,0 +1,67 @@
+@startuml
+title <size:24>Container View: Shipment Platform</size>\n<size:24>Kestrel (fictional): trust zones.</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+!include <C4/C4_Container>
+
+Person(BusinessCustomer, "Business Customer", $descr="Books and tracks shipments.", $tags="", $link="")
+Person(Driver, "Driver", $descr="Delivers loads with a company phone.", $tags="", $link="")
+Person(Dispatcher, "Dispatcher", $descr="Plans routes in the office.", $tags="", $link="")
+System(DepotWarehouseSystem, "Depot Warehouse System", $descr="Legacy, on premises at each depot.", $tags="", $link="")
+System(PartnerCarrierSystems, "Partner Carrier Systems", $descr="Run subcontracted legs.", $tags="", $link="")
+System(CustomsBrokerSystems, "Customs Broker Systems", $descr="Clear cross-border loads.", $tags="", $link="")
+System(PaymentProvider, "Payment Provider", $descr="Takes card payments.", $tags="", $link="")
+
+System_Boundary("ShipmentPlatform_boundary", "Shipment Platform", $tags="") {
+  AddBoundaryTag("Company phones", $borderColor="#c8553d", $fontColor="#c8553d", $borderStyle="dashed")
+  Boundary(group_1, "Company phones", $tags="Company phones") {
+    Container(ShipmentPlatform.DriverApp, "Driver App", $techn="Mobile app", $descr="Jobs and proof of delivery.", $tags="", $link="")
+  }
+
+  AddBoundaryTag("Internal zone", $borderColor="#c8553d", $fontColor="#c8553d", $borderStyle="dashed")
+  Boundary(group_2, "Internal zone", $tags="Internal zone") {
+    ContainerQueue(ShipmentPlatform.EventQueue, "Event Queue", $techn="Message broker", $descr="Booking and delivery events.", $tags="", $link="")
+    ContainerDb(ShipmentPlatform.ShipmentDatabase, "Shipment Database", $techn="SQL database", $descr="Shipments, proof of delivery.", $tags="", $link="")
+    Container(ShipmentPlatform.PartnerExchange, "Partner Exchange", $techn="Service", $descr="Talks to partners and depots.", $tags="", $link="")
+    Container(ShipmentPlatform.DispatchService, "Dispatch Service", $techn="Service", $descr="Jobs, routes, tracking status.", $tags="", $link="")
+  }
+
+  AddBoundaryTag("Internet-facing zone", $borderColor="#c8553d", $fontColor="#c8553d", $borderStyle="dashed")
+  Boundary(group_3, "Internet-facing zone", $tags="Internet-facing zone") {
+    Container(ShipmentPlatform.CustomerPortal, "Customer Portal", $techn="Web app", $descr="Booking and tracking pages.", $tags="", $link="")
+    Container(ShipmentPlatform.ShipmentAPI, "Shipment API", $techn="HTTPS JSON", $descr="Bookings and tracking for customers.", $tags="", $link="")
+    Container(ShipmentPlatform.DriverGateway, "Driver Gateway", $techn="HTTPS JSON", $descr="Serves the driver app.", $tags="", $link="")
+  }
+
+}
+
+Rel(BusinessCustomer, ShipmentPlatform.CustomerPortal, "Books and tracks shipments", $techn="HTTPS", $tags="", $link="")
+Rel(Driver, ShipmentPlatform.DriverApp, "Records jobs and proof of delivery", $techn="Touch screen", $tags="", $link="")
+Rel(Dispatcher, ShipmentPlatform.DispatchService, "Assigns jobs and routes", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform.CustomerPortal, ShipmentPlatform.ShipmentAPI, "Calls", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform.CustomerPortal, PaymentProvider, "Redirects customer to pay; no card data", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform.DriverApp, ShipmentPlatform.DriverGateway, "Syncs jobs and proof of delivery", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform.ShipmentAPI, ShipmentPlatform.EventQueue, "Publishes booking events", $techn="AMQP", $tags="", $link="")
+Rel(ShipmentPlatform.ShipmentAPI, ShipmentPlatform.DispatchService, "Reads tracking status", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform.DriverGateway, ShipmentPlatform.EventQueue, "Publishes delivery events", $techn="AMQP", $tags="", $link="")
+Rel(ShipmentPlatform.DispatchService, ShipmentPlatform.EventQueue, "Consumes events", $techn="AMQP", $tags="", $link="")
+Rel(ShipmentPlatform.DispatchService, ShipmentPlatform.ShipmentDatabase, "Reads and writes", $techn="SQL", $tags="", $link="")
+Rel(ShipmentPlatform.DispatchService, ShipmentPlatform.PartnerExchange, "Hands over legs and status", $techn="HTTPS", $tags="", $link="")
+Rel(ShipmentPlatform.PartnerExchange, PartnerCarrierSystems, "Hands over legs: names, addresses", $techn="HTTPS API", $tags="", $link="")
+Rel(ShipmentPlatform.PartnerExchange, CustomsBrokerSystems, "Sends customs documents", $techn="HTTPS API", $tags="", $link="")
+Rel(ShipmentPlatform.PartnerExchange, DepotWarehouseSystem, "Exchanges consignment status", $techn="SFTP file drop, nightly", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml
