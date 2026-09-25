@@ -1,0 +1,5 @@
+{"shipments": {
+  "S-1001": {"customer": "acme-tools", "carriers": ["north-haul"]},
+  "S-1002": {"customer": "bright-foods", "carriers": ["coast-line"]},
+  "S-1003": {"customer": "acme-tools", "carriers": ["coast-line", "north-haul"]}
+}}
