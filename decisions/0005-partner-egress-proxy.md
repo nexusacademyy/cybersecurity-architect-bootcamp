@@ -45,3 +45,5 @@ passes on the proxy's new crossings.
 
 Follows [ADR-0003](0003-model-in-structurizr-dsl.md): the proxy is
 added to the model before it is built.
+
+Pattern: [P06 Egress proxy](../patterns/P06-egress-proxy.md).
