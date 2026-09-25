@@ -1,0 +1,14 @@
+# platform/
+
+Kestrel's container platform, as a DESIGN TEST BENCH (fictional company).
+
+- `kind/sa-k8s.yaml` - one kind node, Kubernetes pinned, API server on loopback.
+- `k.sh` - kubectl for the bench (the node's own kubectl; no kubectl on the host).
+- `../checks/platform.py` - what the bench is, measured: FAIL or OPEN.
+
+The bench proves decisions: a namespace refuses a pod, a service account is
+refused a verb, a flow is dropped. It is not a production cluster: one node,
+no high availability, no cloud identity, no managed control plane. See ADR-0015.
+
+Rebuild: `../bin/kind create cluster --config platform/kind/sa-k8s.yaml`
+Remove:  `../bin/kind delete cluster --name sa-k8s`

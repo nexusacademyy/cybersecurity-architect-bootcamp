@@ -1,0 +1,10 @@
+# The sa-k8s design test bench: one kind node on this laptop.
+# A bench for proving design decisions - never a production cluster.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: sa-k8s
+networking:
+  apiServerAddress: "127.0.0.1"   # the API server answers on loopback only
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.34.0   # pinned; moving it is a decision
