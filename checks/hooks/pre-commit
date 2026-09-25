@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs the pipeline's gate before a commit that touches what it guards.
+# A local hook can be skipped; the pipeline running gate.sh is the control.
+git diff --cached --name-only | grep -qE '^(iac|scanners|policy/iac)/|^checks/(gate.sh|hooks/)' \
+  || exit 0
+echo "pre-commit: running checks/gate.sh"
+sh checks/gate.sh || { echo "pre-commit: commit refused"; exit 1; }
