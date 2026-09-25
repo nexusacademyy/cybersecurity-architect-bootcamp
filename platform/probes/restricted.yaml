@@ -1,0 +1,20 @@
+# Probe: written to meet the restricted profile.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: probe-restricted
+spec:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65534
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: app
+      image: python:3.12-slim
+      imagePullPolicy: Never
+      command: ["python3", "-m", "http.server", "8080"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
