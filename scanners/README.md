@@ -17,3 +17,13 @@ on this repository's own IaC only (`iac/`). Raw JSON lands in `out/`
 
 A finding is not a decision. Open lines are decided, with reasons, in the
 suppressions lab - never silenced by a flag on the command line.
+
+## Trivy 0.74.0 on draft 2 (checks bundle pinned in the cache)
+
+| Trivy    | Severity | Says                    | Same gap in Checkov |
+|----------|----------|-------------------------|---------------------|
+| AWS-0089 | LOW      | bucket logging          | CKV_AWS_18          |
+| AWS-0132 | HIGH     | customer managed keys   | CKV_AWS_145         |
+
+Severity is the scanner's opinion. Kestrel's is in `risk/register.yaml`.
+Checkov alone flags replication, lifecycle and event notifications.
