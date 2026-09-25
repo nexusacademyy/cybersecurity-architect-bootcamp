@@ -9,7 +9,7 @@ risks:
      threat: R, likelihood: low, impact: high, response: mitigate,
      controls: [C02, C03], owner: Customer Service Lead}
   - {id: R03, title: Status drifts from depot scans, serves: [A2],
-     threat: T, likelihood: moderate, impact: moderate, response: mitigate,
+     threat: T, likelihood: high, impact: moderate, response: mitigate,
      controls: [C07], owner: Customer Service Lead}
   - {id: R04, title: Partner sees other customers' shipments, serves: [A4],
      threat: I, likelihood: low, impact: very-high, response: mitigate,

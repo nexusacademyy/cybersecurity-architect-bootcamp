@@ -1,0 +1,13 @@
+# risk/appetite.yaml - Kestrel Freight (fictional). Set by the BOARD,
+# not by the architect. Illustrative, not data.
+appetite: 1.0.0
+approved_by: Kestrel board (fictional)
+# For each impact level: the highest likelihood the board will carry.
+# Above it a risk is outside appetite - it must be treated, and only
+# the board can accept it.
+carry_up_to:
+  very-low: very-high
+  low: high
+  moderate: moderate
+  high: low
+  very-high: very-low
