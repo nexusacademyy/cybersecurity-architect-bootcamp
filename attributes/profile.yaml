@@ -1,7 +1,7 @@
 # Kestrel Freight (fictional) - business attribute profile, Shipment Platform.
 # Our own words. SABSA's attribute catalogue has its own list; we do not copy it.
 profile: kestrel-shipment-platform
-version: 1.0.0
+version: 1.1.0
 drivers:
   - {id: D1, name: Deliveries on time}
   - {id: D2, name: Tracking data customers can trust}
@@ -14,7 +14,7 @@ attributes:
     driver: D1
     means: Customers can book and track, drivers can report, in operating hours.
     measure: minutes of booking or tracking outage in operating hours, per month
-    target: at most 60
+    target: at most 30
     owner: Head of Operations
   - id: A2
     name: accurate
@@ -53,3 +53,4 @@ attributes:
     owner: Depot Operations Lead
 changes:
   - {version: 1.0.0, what: First profile from the five business drivers.}
+  - {version: 1.1.0, what: A1 target 60 to 30 minutes - peak-season contract.}
