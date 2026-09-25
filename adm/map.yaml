@@ -16,8 +16,7 @@ phases:
   - phase: B
     name: Business Architecture
     security: attributes with a measure, a target and an owner
-    files: [attributes/profile.yaml]
-    planned: [risk/]
+    files: [attributes/profile.yaml, risk/register.yaml]
   - phase: C
     name: Information Systems (Data, Application)
     security: containers, trust zones, who may call whom

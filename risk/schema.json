@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "risk/register.yaml - Kestrel Freight (fictional)",
+  "type": "object",
+  "required": ["register", "risks"],
+  "properties": {
+    "register": {"type": "string"},
+    "risks": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/risk"}}
+  },
+  "definitions": {
+    "level": {"enum": ["very-low", "low", "moderate", "high", "very-high"]},
+    "risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "serves", "threat", "likelihood", "impact",
+                   "response", "owner"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^R[0-9]{2}$"},
+        "title": {"type": "string", "minLength": 5},
+        "serves": {"type": "array", "minItems": 1,
+                   "items": {"type": "string", "pattern": "^A[0-9]+$"}},
+        "threat": {"enum": ["S", "T", "R", "I", "D", "E"]},
+        "likelihood": {"$ref": "#/definitions/level"},
+        "impact": {"$ref": "#/definitions/level"},
+        "response": {"enum": ["mitigate", "avoid", "transfer", "accept"]},
+        "controls": {"type": "array", "items": {"type": "string", "pattern": "^C[0-9]{2}$"}},
+        "planned": {"type": "string"},
+        "owner": {"type": "string", "minLength": 3},
+        "accepted_until": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "approved_by": {"type": "string", "minLength": 3}
+      },
+      "if": {"properties": {"response": {"const": "accept"}}},
+      "then": {"required": ["accepted_until", "approved_by"]}
+    }
+  }
+}

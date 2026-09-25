@@ -1,0 +1,29 @@
+# risk/register.yaml - Kestrel Freight (fictional). Levels are our own
+# five-step scale; the labels are an order, not numbers. Illustrative.
+register: 1.0.0
+risks:
+  - {id: R01, title: Booking and tracking down in peak season, serves: [A1],
+     threat: D, likelihood: moderate, impact: high, response: mitigate,
+     controls: [C08], owner: Head of Operations}
+  - {id: R02, title: Status changed with no verified source, serves: [A3],
+     threat: R, likelihood: low, impact: high, response: mitigate,
+     controls: [C02, C03], owner: Customer Service Lead}
+  - {id: R03, title: Status drifts from depot scans, serves: [A2],
+     threat: T, likelihood: moderate, impact: moderate, response: mitigate,
+     controls: [C07], owner: Customer Service Lead}
+  - {id: R04, title: Partner sees other customers' shipments, serves: [A4],
+     threat: I, likelihood: low, impact: very-high, response: mitigate,
+     controls: [C01, C04], owner: Partner Manager}
+  - {id: R05, title: Partner credential outlives the contract, serves: [A5],
+     threat: S, likelihood: low, impact: high, response: mitigate,
+     controls: [C04], owner: Partner Manager}
+  - {id: R06, title: Partner Exchange reaches any host, serves: [A4],
+     threat: I, likelihood: moderate, impact: high, response: mitigate,
+     controls: [C06], owner: Partner Manager}
+  - {id: R07, title: Platform path to conveyor controllers, serves: [A6],
+     threat: T, likelihood: low, impact: very-high, response: mitigate,
+     controls: [], planned: Section 18, owner: Depot Operations Lead}
+  - {id: R08, title: Legacy depot system stays another year, serves: [A2],
+     threat: T, likelihood: low, impact: moderate, response: accept,
+     controls: [C05], owner: Head of Operations,
+     accepted_until: 2027-03-31, approved_by: Head of Operations}
