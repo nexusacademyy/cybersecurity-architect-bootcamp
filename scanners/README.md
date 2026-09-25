@@ -9,14 +9,15 @@ on this repository's own IaC only (`iac/`). Raw JSON lands in `out/`
 | Check       | Says                            | Kestrel decision            |
 |-------------|---------------------------------|-----------------------------|
 | CKV2_AWS_6  | no public access block          | FIX in module draft 2       |
-| CKV_AWS_145 | not KMS-encrypted by default    | open - decide in Section 12 |
-| CKV_AWS_18  | no access logging               | open - decide in Section 12 |
-| CKV_AWS_144 | no cross-region replication     | open - decide in Section 12 |
-| CKV2_AWS_61 | no lifecycle configuration      | open - decide in Section 12 |
-| CKV2_AWS_62 | no event notifications          | open - decide in Section 12 |
+| CKV_AWS_145 | not KMS-encrypted by default    | D01 accept until 2026-12-31 |
+| CKV_AWS_18  | no access logging               | D02 accept until 2026-12-31 |
+| CKV_AWS_144 | no cross-region replication     | D03 accept until 2026-12-31 |
+| CKV2_AWS_61 | no lifecycle configuration      | D04 accept until 2026-12-31 |
+| CKV2_AWS_62 | no event notifications          | D05 accept until 2026-12-31 |
 
-A finding is not a decision. Open lines are decided, with reasons, in the
-suppressions lab - never silenced by a flag on the command line.
+A finding is not a decision. Every decision lives in `decisions.yaml`
+with an owner, a reason and an expiry; `triage.sh` fails on an open,
+expired or inline one. Never silenced by a flag or a comment in code.
 
 ## Trivy 0.74.0 on draft 2 (checks bundle pinned in the cache)
 
@@ -36,11 +37,11 @@ mapping is Kestrel's; the scanners share no ids).
 
 | KICS     | Says                   | Kestrel decision                     |
 |----------|------------------------|--------------------------------------|
-| f861041c | bucket logging         | same gap as CKV_AWS_18 - open        |
-| c5b31ab9 | no MFA delete          | open - decide in Section 12          |
-| e592a0c5 | no IAM Access Analyzer | account-level: cloud/, not a module  |
-| 59312e8a | output has no text     | open - decide in Section 12          |
-| e38a8e0a | resource has no tags   | FALSE: tags come from local.tags     |
+| f861041c | bucket logging         | D02 accept (same gap as CKV_AWS_18)  |
+| c5b31ab9 | no MFA delete          | D06 accept until 2026-12-31          |
+| e592a0c5 | no IAM Access Analyzer | D08 moved to cloud/                  |
+| 59312e8a | output has no text     | FIXED: outputs.tf has a description  |
+| e38a8e0a | resource has no tags   | D07 false positive (local.tags)      |
 
 Restrict-public-buckets set to false: Checkov and Trivy fail it, KICS
 v2.1.20 says nothing. A quieter scanner is not a safer design.
