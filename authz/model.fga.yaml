@@ -1,0 +1,51 @@
+name: Kestrel shipment access (fictional)
+model_file: ./model.fga
+tuple_file: ./tuples.yaml
+tests:
+  - name: customer admin views and edits the address
+    check:
+      - user: user:ana.acme
+        object: shipment:KF-1001
+        assertions:
+          can_view: true
+          can_edit_address: true
+  - name: customer member views but cannot edit
+    check:
+      - user: user:raj.acme
+        object: shipment:KF-1001
+        assertions:
+          can_view: true
+          can_edit_address: false
+  - name: carrier sees only the loads it carries, edits none
+    check:
+      - user: user:tom.kite
+        object: shipment:KF-1001
+        assertions:
+          can_view: true
+          can_edit_address: false
+      - user: user:tom.kite
+        object: shipment:KF-1002
+        assertions:
+          can_view: false
+    list_objects:
+      - user: user:tom.kite
+        type: shipment
+        assertions:
+          can_view:
+            - shipment:KF-1001
+  - name: another customer sees nothing of acme-tools
+    check:
+      - user: user:lea.birch
+        object: shipment:KF-1001
+        assertions:
+          can_view: false
+          can_edit_address: false
+  - name: exactly one person may edit the address of KF-1001
+    list_users:
+      - object: shipment:KF-1001
+        user_filter:
+          - type: user
+        assertions:
+          can_edit_address:
+            users:
+              - user:ana.acme
