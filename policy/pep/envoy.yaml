@@ -1,4 +1,5 @@
-# The PEP. Every request on :8000 is sent to the PDP before any route.
+# The PEP. Every request on :8000 and :8443 is sent to the PDP before any route.
+# :8443 is for the driver app: no device certificate, no connection.
 static_resources:
   listeners:
   - name: edge
@@ -20,6 +21,37 @@ static_resources:
               "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
               transport_api_version: V3
               failure_mode_allow: false
+              grpc_service: {envoy_grpc: {cluster_name: pdp}, timeout: 0.5s}
+          - name: envoy.filters.http.router
+            typed_config: {"@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router}
+  - name: devices
+    address: {socket_address: {address: 0.0.0.0, port_value: 8443}}
+    filter_chains:
+    - transport_socket:
+        name: envoy.transport_sockets.tls
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
+          require_client_certificate: true
+          common_tls_context:
+            tls_certificates: [{certificate_chain: {filename: /etc/pki/pep.crt}, private_key: {filename: /etc/pki/pep.key}}]
+            validation_context: {trusted_ca: {filename: /etc/pki/ca.crt}}
+      filters:
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+          stat_prefix: devices
+          route_config:
+            virtual_hosts:
+            - name: shipment_api
+              domains: ["*"]
+              routes: [{match: {prefix: "/"}, route: {cluster: shipment_api}}]
+          http_filters:
+          - name: envoy.filters.http.ext_authz
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
+              transport_api_version: V3
+              failure_mode_allow: false
+              include_peer_certificate: true
               grpc_service: {envoy_grpc: {cluster_name: pdp}, timeout: 0.5s}
           - name: envoy.filters.http.router
             typed_config: {"@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router}

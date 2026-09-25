@@ -1,0 +1,5 @@
+{"devices": {
+  "phone-17": {"driver": "drv-042", "managed": true, "disk_encrypted": true, "os_patch": "2026-09"},
+  "phone-23": {"driver": "drv-107", "managed": true, "disk_encrypted": true, "os_patch": "2026-05"}
+},
+ "posture": {"min_os_patch": "2026-08"}}

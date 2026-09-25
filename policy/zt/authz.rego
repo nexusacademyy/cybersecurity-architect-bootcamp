@@ -1,4 +1,4 @@
-# The access policy the PEP enforces. Version 2: who may do what, and why not.
+# The access policy the PEP enforces. Version 3: the device is an input too.
 package kestrel.authz
 
 http := input.attributes.request.http
@@ -39,6 +39,26 @@ allow if {  # only customers book
 	claims.role == "customer"
 }
 
+allow if {  # a driver reads jobs only from a compliant phone assigned to them (C02)
+	http.method == "GET"
+	http.path == "/driver/jobs"
+	claims.role == "driver"
+	device.driver == claims.sub
+	count(posture_gaps) == 0
+}
+
+# The device: the phone named in the client certificate, looked up in the
+# phone management export (devices.json). No certificate, no device.
+device := data.devices[id] if {
+	p := input.attributes.source.principal
+	startswith(p, "urn:kestrel:device:")
+	id := substring(p, count("urn:kestrel:device:"), -1)
+}
+
+posture_gaps contains "not managed" if not device.managed
+posture_gaps contains "disk not encrypted" if not device.disk_encrypted
+posture_gaps contains "patch level below minimum" if device.os_patch < data.posture.min_os_patch
+
 # The answer the PEP enforces, with a reason whenever it says no.
 decision := {"allowed": true, "headers": {"x-kestrel-subject": subject}} if allow
 else := {"allowed": false, "http_status": 401, "body": "denied: no valid token\n"} if not claims
@@ -47,7 +67,19 @@ else := {"allowed": false, "http_status": 403, "body": sprintf("denied: %s\n", [
 subject := claims.sub if claims
 else := "-"
 
-reason := "unknown shipment" if {
+reason := "no device certificate" if {
+	http.path == "/driver/jobs"
+	not input.attributes.source.principal
+} else := "unknown device" if {
+	http.path == "/driver/jobs"
+	not device
+} else := "phone not assigned to this driver" if {
+	http.path == "/driver/jobs"
+	device.driver != claims.sub
+} else := concat(", ", ["device not compliant", concat(", ", posture_gaps)]) if {
+	http.path == "/driver/jobs"
+	count(posture_gaps) > 0
+} else := "unknown shipment" if {
 	shipment_id
 	not data.shipments[shipment_id]
 } else := "not your shipment" if shipment_id
