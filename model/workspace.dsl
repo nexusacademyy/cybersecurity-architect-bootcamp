@@ -6,23 +6,107 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
         driver = person "Driver" "Delivers loads with a company phone."
         dispatcher = person "Dispatcher" "Plans routes in the office."
 
-        platform = softwareSystem "Shipment Platform" "Bookings, tracking, dispatch."
+        platform = softwareSystem "Shipment Platform" "Bookings, tracking, dispatch." {
+            !docs docs
+            !adrs ../decisions madr
+            group "Company phones" {
+                app = container "Driver App" "Jobs and proof of delivery." "Mobile app"
+            }
+            group "Internet-facing zone" {
+                portal = container "Customer Portal" "Booking and tracking pages." "Web app"
+                api = container "Shipment API" "Bookings and tracking for customers." "HTTPS JSON"
+                gateway = container "Driver Gateway" "Serves the driver app." "HTTPS JSON"
+            }
+            group "Internal zone" {
+                dispatch = container "Dispatch Service" "Jobs, routes, tracking status." "Service"
+                queue = container "Event Queue" "Booking and delivery events." "Message broker" "Queue"
+                db = container "Shipment Database" "Shipments, proof of delivery." "SQL database" "Database"
+                exchange = container "Partner Exchange" "Talks to partners and depots." "Service"
+            }
+        }
         wms = softwareSystem "Depot Warehouse System" "Legacy, on premises at each depot." "Legacy"
         carriers = softwareSystem "Partner Carrier Systems" "Run subcontracted legs." "External"
         brokers = softwareSystem "Customs Broker Systems" "Clear cross-border loads." "External"
         payments = softwareSystem "Payment Provider" "Takes card payments." "External"
 
-        customer -> platform "Books and tracks shipments" "HTTPS"
-        driver -> platform "Gets jobs, records proof of delivery" "HTTPS"
-        dispatcher -> platform "Assigns jobs and routes" "HTTPS"
-        platform -> wms "Exchanges consignment status" "SFTP file drop"
-        platform -> carriers "Hands over legs: names, addresses" "HTTPS API" "Crosses organisation"
-        platform -> brokers "Sends customs documents" "HTTPS API" "Crosses organisation"
-        platform -> payments "Redirects customer to pay; no card data" "HTTPS" "Crosses organisation"
+        customer -> platform.portal "Books and tracks shipments" "HTTPS" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "Customer login, OIDC"
+            }
+        }
+        driver -> platform.app "Records jobs and proof of delivery" "Touch screen" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "Phone PIN, driver login"
+            }
+        }
+        dispatcher -> platform.dispatch "Assigns jobs and routes" "HTTPS" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "Staff single sign-on"
+            }
+        }
+        platform.portal -> platform.api "Calls" "HTTPS"
+        platform.portal -> payments "Redirects customer to pay; no card data" "HTTPS" {
+            tags "Crosses trust boundary,Crosses organisation"
+            properties {
+                "authn" "Signed merchant redirect"
+            }
+        }
+        platform.app -> platform.gateway "Syncs jobs and proof of delivery" "HTTPS" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "Driver token, device certificate"
+            }
+        }
+        platform.api -> platform.queue "Publishes booking events" "AMQP" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "mTLS service identity"
+            }
+        }
+        platform.api -> platform.dispatch "Reads tracking status" "HTTPS" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "mTLS service identity"
+            }
+        }
+        platform.gateway -> platform.queue "Publishes delivery events" "AMQP" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "mTLS service identity"
+            }
+        }
+        platform.dispatch -> platform.queue "Consumes events" "AMQP"
+        platform.dispatch -> platform.db "Reads and writes" "SQL"
+        platform.dispatch -> platform.exchange "Hands over legs and status" "HTTPS"
+        platform.exchange -> carriers "Hands over legs: names, addresses" "HTTPS API" {
+            tags "Crosses trust boundary,Crosses organisation"
+            properties {
+                "authn" "mTLS, one certificate per partner"
+            }
+        }
+        platform.exchange -> brokers "Sends customs documents" "HTTPS API" {
+            tags "Crosses trust boundary,Crosses organisation"
+            properties {
+                "authn" "mTLS, one certificate per broker"
+            }
+        }
+        platform.exchange -> wms "Exchanges consignment status" "SFTP file drop" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "SSH key per depot"
+            }
+        }
     }
 
     views {
         systemContext platform "Context" "Kestrel (fictional): context." {
+            include *
+            autoLayout lr
+        }
+        container platform "Containers" "Kestrel (fictional): trust zones." {
             include *
             autoLayout lr
         }
@@ -38,7 +122,21 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
             element "External" {
                 border dashed
             }
+            element "Queue" {
+                shape pipe
+            }
+            element "Database" {
+                shape cylinder
+            }
+            element "Group" {
+                color #2b2f36
+                stroke #c8553d
+            }
             relationship "Crosses organisation" {
+                color #c8553d
+                thickness 3
+            }
+            relationship "Crosses trust boundary" {
                 color #c8553d
                 thickness 3
             }
