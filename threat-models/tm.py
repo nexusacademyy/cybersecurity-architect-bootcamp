@@ -24,6 +24,7 @@ flows = [
     Dataflow(portal, api, "Calls", protocol="HTTPS", data=booking),
     Dataflow(api, queue, "Publishes booking events", protocol="AMQP", data=booking),
     Dataflow(api, dispatch, "Reads tracking status", protocol="HTTPS"),
+    Dataflow(dispatch, queue, "Consumes events", protocol="AMQP"),
 ]
 for f in flows:                      # TLS on every flow, as in the Threat Dragon model
     f.controls.isEncrypted = True
