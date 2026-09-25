@@ -1,0 +1,18 @@
+# tool|image, pinned tag|what it must print|entrypoint|args
+opa|openpolicyagent/opa:1.21.0|Version: 1.21.0||version
+conftest|openpolicyagent/conftest:v0.70.1|Conftest: v0.70.1||--version
+conftest-engine|openpolicyagent/conftest:v0.70.1|OPA: 1.20.2||--version
+checkov|bridgecrew/checkov:3.3.19|3.3.19||--version
+trivy|aquasec/trivy:0.74.0|Version: 0.74.0||--version
+kics|checkmarx/kics:v2.1.20|v2.1.20||version
+opentofu|ghcr.io/opentofu/opentofu:1.12.6|OpenTofu v1.12.6||version
+structurizr|structurizr/structurizr:2026.09.19|structurizr: 2026.09.19||version
+mermaid-cli|minlag/mermaid-cli:12.0.0|12.0.0||--version
+threat-dragon|owasp/threat-dragon:v2.6.2|2.6.2|node|-p require('/app/td.server/package.json').version
+keycloak|quay.io/keycloak/keycloak:26.7.4|Keycloak 26.7.4||--version
+openfga|openfga/openfga:v1.21.0|v1.21.0||version
+openbao|quay.io/openbao/openbao:2.7.0|OpenBao v2.7.0||version
+envoy|envoyproxy/envoy:v1.39.1|/1.39.1/||--version
+syft|anchore/syft:v1.52.0|1.52.0||version
+grype|anchore/grype:v0.119.0|0.119.0||version
+cosign|ghcr.io/sigstore/cosign/cosign:v3.1.3|GitVersion:    v3.1.3||version
