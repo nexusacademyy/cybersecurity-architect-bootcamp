@@ -1,0 +1,53 @@
+# adm/map.yaml - where each ADM phase leaves its security work here.
+# Kestrel Freight is fictional. Phase names are TOGAF's; the security
+# lines are our own words, not quotes from the standard.
+map: 1.0.0
+phases:
+  - phase: P
+    name: Preliminary
+    security: how we decide, and the rules every design obeys
+    files: [README.md, adm/map.yaml, toolchain/pins.txt,
+            decisions/0004-madr-full-template.md,
+            decisions/0002-two-rego-engines.md]
+  - phase: A
+    name: Architecture Vision
+    security: what the business needs from security, in its words
+    files: [model/docs/01-introduction-and-goals.md, attributes/profile.yaml]
+  - phase: B
+    name: Business Architecture
+    security: attributes with a measure, a target and an owner
+    files: [attributes/profile.yaml]
+    planned: [risk/]
+  - phase: C
+    name: Information Systems (Data, Application)
+    security: containers, trust zones, who may call whom
+    files: [model/workspace.dsl, checks/boundaries.py]
+    planned: [threat-models/, authz/]
+  - phase: D
+    name: Technology Architecture
+    security: where it runs, and every path between places
+    files: [model/deployment.dsl, checks/deployment.py]
+    planned: [iac/, scanners/, ot/]
+  - phase: E
+    name: Opportunities and Solutions
+    security: options weighed, one chosen, the cost written down
+    files: [decisions/0005-partner-egress-proxy.md]
+  - phase: F
+    name: Migration Planning
+    security: the order in which controls arrive
+    files: []
+    note: no roadmap yet - Section 8
+  - phase: G
+    name: Implementation Governance
+    security: checks that fail a change which breaks the design
+    files: [checks/]
+    planned: [policy/, review/, exceptions/]
+  - phase: H
+    name: Architecture Change Management
+    security: versioned changes and superseded decisions
+    files: [decisions/0004-madr-full-template.md, attributes/profile.yaml]
+  - phase: R
+    name: Requirements Management
+    security: every control traced to a business attribute
+    files: [controls/register.yaml, checks/traceability.py]
+    planned: [oscal/]
