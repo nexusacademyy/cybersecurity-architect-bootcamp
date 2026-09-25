@@ -99,6 +99,8 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
                 "authn" "SSH key per depot"
             }
         }
+
+        !include deployment.dsl
     }
 
     views {
@@ -107,6 +109,10 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
             autoLayout lr
         }
         container platform "Containers" "Kestrel (fictional): trust zones." {
+            include *
+            autoLayout lr
+        }
+        deployment platform "Production" "Deployment" "Kestrel (fictional): where it runs." {
             include *
             autoLayout lr
         }
