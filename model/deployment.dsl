@@ -14,6 +14,7 @@ production = deploymentEnvironment "Production" {
             containerInstance platform.portal
             containerInstance platform.api
             containerInstance platform.gateway
+            containerInstance platform.egress
         }
         deploymentNode "Private network" "No route to the internet." "sa-private" {
             properties {

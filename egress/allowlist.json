@@ -1,0 +1,6 @@
+{
+ "allow": [
+  {"host": "carrier.kite-haulage.example", "port": 8080, "for": "legs for Kite Haulage, partner carrier"},
+  {"host": "api.harbour-brokers.example", "port": 8080, "for": "customs documents for Harbour Brokers"}
+ ]
+}

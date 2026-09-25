@@ -14,6 +14,9 @@
   },
   "sa-c-gateway-queue": {
    "internal": true
+  },
+  "sa-c-exchange-egress": {
+   "internal": true
   }
  },
  "services": {
@@ -69,8 +72,19 @@
    "model": "Partner Exchange",
    "port": 8080,
    "networks": [
-    "sa-private"
+    "sa-private",
+    "sa-c-exchange-egress"
    ]
+  },
+  "egress": {
+   "model": "Egress Proxy",
+   "port": 3128,
+   "networks": [
+    "sa-edge",
+    "sa-c-exchange-egress"
+   ],
+   "kind": "envoy",
+   "knock": false
   }
  }
 }

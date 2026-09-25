@@ -16,6 +16,7 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
                 portal = container "Customer Portal" "Booking and tracking pages." "Web app"
                 api = container "Shipment API" "Bookings and tracking for customers." "HTTPS JSON"
                 gateway = container "Driver Gateway" "Serves the driver app." "HTTPS JSON"
+                egress = container "Egress Proxy" "Lets out only named partner endpoints." "Envoy"
             }
             group "Internal zone" {
                 dispatch = container "Dispatch Service" "Jobs, routes, tracking status." "Service"
@@ -81,19 +82,25 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
         platform.dispatch -> platform.queue "Consumes events" "AMQP"
         platform.dispatch -> platform.db "Reads and writes" "SQL"
         platform.dispatch -> platform.exchange "Hands over legs and status" "HTTPS"
-        platform.exchange -> carriers "Hands over legs: names, addresses" "HTTPS API" {
+        platform.exchange -> platform.egress "Calls partners and depots through" "HTTP proxy" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "mTLS service identity"
+            }
+        }
+        platform.egress -> carriers "Hands over legs: names, addresses" "HTTPS API" {
             tags "Crosses trust boundary,Crosses organisation"
             properties {
                 "authn" "mTLS, one certificate per partner"
             }
         }
-        platform.exchange -> brokers "Sends customs documents" "HTTPS API" {
+        platform.egress -> brokers "Sends customs documents" "HTTPS API" {
             tags "Crosses trust boundary,Crosses organisation"
             properties {
                 "authn" "mTLS, one certificate per broker"
             }
         }
-        platform.exchange -> wms "Exchanges consignment status" "SFTP file drop, nightly" {
+        platform.egress -> wms "Exchanges consignment status" "SFTP file drop, nightly" {
             tags "Crosses trust boundary"
             properties {
                 "authn" "SSH key per depot"

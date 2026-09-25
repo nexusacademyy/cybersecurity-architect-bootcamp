@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 date: 2026-09-25
 decision-makers: Kestrel Freight security architecture (fictional)
 consulted: Kestrel platform team (fictional)
@@ -40,6 +40,9 @@ zone closed and puts every partner call through one allow-list.
 
 `checks/deployment.py` reports `open: 0`, and `checks/boundaries.py`
 passes on the proxy's new crossings.
+
+Confirmed on the bench, Section 10: `checks/egress.py` 4 of 4, and
+`checks/segments.py` shows the Exchange reaching only the proxy.
 
 ## More Information
 
