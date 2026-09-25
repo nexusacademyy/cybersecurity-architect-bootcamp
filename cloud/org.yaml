@@ -1,0 +1,26 @@
+# Kestrel Freight (FICTIONAL) - the cloud organisation as data.
+# Our own format, in AWS Organizations terms. Not an export from any cloud.
+# Draft 3: accounts, services and logs follow the SRA layout (ADR-0012).
+management_account: kestrel-management
+ous:
+  Security: [security-tooling, log-archive, monitoring]
+  Infrastructure: [network, shared-services]
+  Workloads: [platform-prod, platform-nonprod, sandbox]
+accounts:
+  kestrel-management: {owner: platform-team}
+  security-tooling:   {owner: security-team, services: [findings]}
+  log-archive:        {owner: security-team, services: [log-store]}
+  monitoring:         {owner: security-team, services: [log-search]}
+  network:            {owner: platform-team, services: [transit, egress-proxy]}
+  shared-services:    {owner: platform-team, services: [identity-center]}
+  platform-prod:      {owner: platform-team, workloads: [portal, driver-gateway, shipment-api]}
+  platform-nonprod:   {owner: platform-team, workloads: [portal, driver-gateway, shipment-api]}
+  sandbox:            {owner: platform-team, workloads: [experiments]}
+delegated_admin:
+  guardduty: security-tooling
+  security-hub: security-tooling
+  config: security-tooling
+  identity-center: shared-services
+logs:
+  org-trail: log-archive
+  vpc-flow: log-archive
