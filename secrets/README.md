@@ -13,6 +13,8 @@ Pattern P04.
 - `bao.hcl` declares the audit device (OpenBao 2 refuses to enable one through its API).
 - `audit.py` lists who asked for which secret or key operation and whether they got it.
 - `keys.conf` key lifecycle settings. `pii.sh` encrypt / decrypt / rewrap by key name.
+- `db-role.env` how long a database credential may live. `creds.sh` asks for one;
+  `db.sh` uses it against the stand-in shipments database (MariaDB 10.11, internal network).
 
 ## Who holds which key
 
@@ -21,4 +23,4 @@ Pattern P04.
 | shipment-pii | OpenBao only | pii-app (Shipment API)   | key-custodian (security) | no         |
 |              |              | pii-rewrap: rewrap only  |                          |            |
 
-Checked by `checks/secrets.py` and `checks/keys.py` against the live bench.
+Checked by `checks/secrets.py`, `checks/keys.py` and `checks/dbcreds.py` against the live bench.
