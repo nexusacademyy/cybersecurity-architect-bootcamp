@@ -6,7 +6,7 @@ problem: Secrets end up in config files and images.
 solution: One secrets store; services fetch secrets under a policy.
 where: []
 controls: []
-decisions: [0023-secrets-in-openbao.md]
+decisions: [0023-secrets-in-openbao.md, 0024-transit-encryption.md]
 ---
 
 # P04 Vault
