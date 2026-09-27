@@ -1,0 +1,24 @@
+# Dispatch Service stand-in (fictional Kestrel Freight): one pod + one service, restricted profile.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dispatch-service
+  namespace: dispatch
+  labels: {app: dispatch-service}
+spec:
+  securityContext: {runAsNonRoot: true, runAsUser: 65534, seccompProfile: {type: RuntimeDefault}}
+  containers:
+    - name: app
+      image: python:3.12-slim
+      imagePullPolicy: Never
+      command: ["python3", "-m", "http.server", "8080"]
+      securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: dispatch-service
+  namespace: dispatch
+spec:
+  selector: {app: dispatch-service}
+  ports: [{port: 8080}]

@@ -1,0 +1,14 @@
+# The shipments half, allowed by its owner: Shipment API may call Dispatch Service on TCP 8080.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: api-to-dispatch-egress
+  namespace: shipments
+spec:
+  podSelector: {matchLabels: {app: shipment-api}}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - namespaceSelector: {matchLabels: {kestrel.example/tenant: dispatch}}
+          podSelector: {matchLabels: {app: dispatch-service}}
+      ports: [{protocol: TCP, port: 8080}]

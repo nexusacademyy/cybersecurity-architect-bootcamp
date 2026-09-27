@@ -1,0 +1,8 @@
+# Default deny: selects every pod in the namespace it is applied to; allows nothing in or out.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]

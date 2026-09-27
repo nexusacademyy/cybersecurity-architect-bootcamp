@@ -45,7 +45,14 @@ for n in ns:
     else:
         say("OPEN", f"{name}: pod security enforce {lvl or 'not set'}, target restricted")
     pols = json.loads(k("get", "networkpolicies", "-n", name, "-o", "json"))["items"]
+    deny = [p for p in pols if p["spec"].get("podSelector") in ({}, None)
+            and set(p["spec"].get("policyTypes", [])) == {"Ingress", "Egress"}
+            and not p["spec"].get("ingress") and not p["spec"].get("egress")]
     if not pols:
         say("OPEN", f"{name}: no network policy - every pod can reach every pod")
+    elif not deny:
+        say("OPEN", f"{name}: {len(pols)} network policies but no default deny - unlisted flows allowed")
+    else:
+        say("OK", f"{name}: default deny in and out, {len(pols) - len(deny)} allow policies")
 print(f"{'FAIL' if res['FAIL'] else 'OK':5} platform: tenants {len(ten)}  failing {res['FAIL']}  open {res['OPEN']}")
 sys.exit(1 if res["FAIL"] else 0)

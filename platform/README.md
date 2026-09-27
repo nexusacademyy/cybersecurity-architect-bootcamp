@@ -8,6 +8,8 @@ Kestrel's container platform, as a DESIGN TEST BENCH (fictional company).
 - `tenants/` - one namespace per team, a deployer account, Role + RoleBinding.
 - `probes/` - three test pods: privileged, plain, restricted.
 - `can.sh` - one question to the API server; `../checks/tenancy.py` asks them all.
+- `flows/` - stand-ins for Shipment API and Dispatch Service; `reach.sh` asks if a flow works.
+- `netpol/` - default deny, allow DNS, and the one drawn flow, at both ends.
 
 The bench proves decisions: a namespace refuses a pod, a service account is
 refused a verb, a flow is dropped. It is not a production cluster: one node,
@@ -19,3 +21,5 @@ Remove:  `../bin/kind delete cluster --name sa-k8s`
 Tenancy: ADR-0016. No tenant account is bound cluster-wide.
 Pod security: ADR-0017. Tenants enforce baseline, warn and audit restricted,
 and move to restricted after a server dry run of the label shows no violations.
+Network: ADR-0018. Tenants deny all traffic by default; each drawn flow is
+allowed by both owners and proven with reach.sh.
