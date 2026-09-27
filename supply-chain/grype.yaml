@@ -1,0 +1,9 @@
+# grype.yaml - the gate. A finding blocks a build when it is High or worse AND a fix exists.
+# Findings with no fix are not ignored silently: they are counted, and the base image owns them.
+fail-on-severity: high
+only-fixed: true
+# Every ignore rule is an exception: reason, owner and review date, checked by checks/vulns.py.
+ignore:
+  - vulnerability: CVE-2026-82049
+    package: {name: python, type: binary}
+    reason: "owner=platform-team review-by=2026-12-31 fixed only on newer Python lines"
