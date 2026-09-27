@@ -87,6 +87,7 @@ def sign_in(acr=None):
         sys.exit(f"token     HTTP {st} {ans.get('error')}: {ans.get('error_description')}")
     claims = json.loads(base64.urlsafe_b64decode(ans["access_token"].split(".")[1] + "=="))
     (BENCH / "last-token.jwt").write_text(ans["access_token"])
+    (BENCH / "last-id-token.jwt").write_text(ans["id_token"])  # S14: the ID token is kept too
     (BENCH / "last-token.json").write_text(json.dumps(claims, indent=1))
     print(f"token     HTTP 200, lifetime {ans['expires_in']} s, acr {claims.get('acr')} -> .bench/last-token.json")
 
