@@ -54,5 +54,16 @@ for n in ns:
         say("OPEN", f"{name}: {len(pols)} network policies but no default deny - unlisted flows allowed")
     else:
         say("OK", f"{name}: default deny in and out, {len(pols) - len(deny)} allow policies")
+vp = json.loads(k("get", "validatingpolicies.policies.kyverno.io", "-o", "json") or '{"items": []}')["items"]
+g = [p for p in vp if p["metadata"]["name"] == "disallow-privileged"]
+if not g:
+    say("OPEN", "no cluster-wide guardrail against privileged pods")
+elif "Deny" not in g[0]["spec"].get("validationActions", []) or not g[0].get("status", {}).get("conditionStatus", {}).get("ready"):
+    say("FAIL", "guardrail disallow-privileged is present but not denying")
+else:
+    hooks = k("get", "validatingwebhookconfigurations", "-o", "name")
+    wired = "kyverno-resource-validating-webhook-cfg" in hooks
+    say("OK" if wired else "FAIL", "guardrail disallow-privileged: Deny, webhook registered" if wired
+        else "guardrail disallow-privileged: policy present, NO webhook sends pods to it")
 print(f"{'FAIL' if res['FAIL'] else 'OK':5} platform: tenants {len(ten)}  failing {res['FAIL']}  open {res['OPEN']}")
 sys.exit(1 if res["FAIL"] else 0)

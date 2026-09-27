@@ -1,0 +1,25 @@
+# Cluster-wide guardrail: no privileged container, in any namespace, labelled or not.
+# Kyverno ValidatingPolicy (CEL). Excluded: kube-system, kyverno - see ADR-0019.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: disallow-privileged
+spec:
+  validationActions: [Deny]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+    namespaceSelector:
+      matchExpressions:
+        - {key: kubernetes.io/metadata.name, operator: NotIn, values: [kube-system, kyverno]}
+  variables:
+    - name: all
+      expression: >-
+        object.spec.containers + object.spec.?initContainers.orValue([])
+        + object.spec.?ephemeralContainers.orValue([])
+  validations:
+    - expression: "variables.all.all(c, !c.?securityContext.?privileged.orValue(false))"
+      message: "Kestrel platform: privileged containers are refused in every namespace (ADR-0019)."
