@@ -1,0 +1,48 @@
+# api/shipment-api.yaml - Shipment API (fictional), checked against api/STANDARD.md
+openapi: 3.1.1
+info: {title: Kestrel Shipment API, version: 1.0.0}
+servers:
+  - url: https://api.kestrel.example
+  - url: https://staging-api.kestrel.example
+security:
+  - kestrel-realm: []
+components:
+  securitySchemes:
+    kestrel-realm:
+      type: openIdConnect
+      openIdConnectUrl: https://id.kestrel.example/realms/kestrel/.well-known/openid-configuration
+paths:
+  /health:
+    get:
+      operationId: health
+      security: []
+      x-kestrel-public: load balancer probe, returns no data
+      responses:
+        "200": {description: up}
+  /shipments/{id}:
+    get:
+      operationId: getShipment
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, pattern: "^KF-[0-9]{4}$"}}
+      responses:
+        "200": {description: the shipment}
+        "401": {description: no valid token}
+        "403": {description: not your shipment}
+        "429": {description: over the tracking limit}
+  /bookings:
+    post:
+      operationId: createBooking
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                origin: {type: string, maxLength: 64}
+                destination: {type: string, maxLength: 64}
+                notes: {type: string, maxLength: 500}
+      responses:
+        "201": {description: booked}
+        "401": {description: no valid token}
+        "403": {description: not allowed}
+        "413": {description: body over 8 KiB}
