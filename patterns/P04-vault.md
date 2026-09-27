@@ -1,15 +1,15 @@
 ---
 id: P04
 name: Vault
-status: planned
+status: in-use
 problem: Secrets end up in config files and images.
 solution: One secrets store; services fetch secrets under a policy.
 where: []
 controls: []
-decisions: []
-revisit: Section 15, secrets architecture
+decisions: [0023-secrets-in-openbao.md]
 ---
 
 # P04 Vault
 
-See `README.md` for the fields. Our own wording.
+See `README.md` for the fields. Our own wording. Built in `secrets/`
+(OpenBao, development mode on the bench).
