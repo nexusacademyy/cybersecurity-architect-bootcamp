@@ -15,6 +15,16 @@ static_resources:
             - name: shipment-api
               domains: ["*"]
               routes:
+              - match: {prefix: "/shipments"}             # v3: tracking is polled
+                route: {cluster: shipment_api}
+                typed_per_filter_config:
+                  envoy.filters.http.local_ratelimit:
+                    "@type": type.googleapis.com/envoy.extensions.filters.http.local_ratelimit.v3.LocalRateLimit
+                    stat_prefix: shipments
+                    token_bucket: {max_tokens: 5, tokens_per_fill: 5, fill_interval: 60s}
+                    filter_enabled: {default_value: {numerator: 100}, runtime_key: rl_enabled}
+                    filter_enforced: {default_value: {numerator: 100}, runtime_key: rl_enforced}
+                    enable_x_ratelimit_headers: DRAFT_VERSION_03
               - match: {prefix: "/"}
                 route: {cluster: shipment_api}
           http_filters:
@@ -25,6 +35,10 @@ static_resources:
                 request_mutations:
                 - {remove: x-kestrel-subject}
                 - {remove: x-kestrel-org}
+          - name: envoy.filters.http.buffer              # v3: no request body over 8 KiB
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.filters.http.buffer.v3.Buffer
+              max_request_bytes: 8192
           - name: envoy.filters.http.jwt_authn
             typed_config:
               "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.JwtAuthentication
@@ -46,6 +60,10 @@ static_resources:
               - match: {path: "/health"}
               - match: {prefix: "/"}
                 requires: {provider_name: kestrel-realm}
+          - name: envoy.filters.http.local_ratelimit    # v3: after the token check
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.filters.http.local_ratelimit.v3.LocalRateLimit
+              stat_prefix: gw_limit
           - name: envoy.filters.http.router
             typed_config:
               "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router

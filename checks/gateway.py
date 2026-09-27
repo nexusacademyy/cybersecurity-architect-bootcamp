@@ -40,6 +40,9 @@ checks = [
      lambda: json.loads(ask("/health", headers={"x-kestrel-org": "birch-supplies"})[1])["org"] == "-"),
     ("G06", "only the gateway publishes a port",
      lambda: subprocess.run(["docker", "port", "sa-gw-api"], capture_output=True, text=True).stdout.strip() == ""),
+    ("G07", "booking body over 8 KiB -> refused 413", lambda: ask("/bookings", token("access"), data=b"x" * 8193)[0] == 413),
+    ("G08", "tracking burst of 7 -> limited 429",
+     lambda: 429 in [ask("/shipments/KF-1001", t)[0] for t in [token("access")] for _ in range(7)]),
 ]
 fail = 0
 for cid, what, fn in checks:
