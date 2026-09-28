@@ -18,75 +18,59 @@
         "version": "2.6.2",
         "cells": [
           {
+            "shape": "trust-boundary-box",
+            "id": "2aa987d7-7acd-5711-953d-9a6584ee175b",
+            "zIndex": -1,
             "position": {
-              "x": 180,
-              "y": 40
+              "x": 170,
+              "y": 30
             },
             "size": {
-              "width": 350,
-              "height": 260
+              "width": 340,
+              "height": 330
             },
             "attrs": {
               "label": {
                 "text": "Internet-facing zone"
               }
             },
-            "visible": true,
-            "shape": "trust-boundary-box",
-            "zIndex": -1,
-            "id": "2aa987d7-7acd-5711-953d-9a6584ee175b",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Internet-facing zone",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false,
-              "containedElements": [
-                "b70cf332-0421-5b91-993b-48d4137e9b1d",
-                "ce703849-4145-5b90-9a71-ae57b5833e14"
-              ],
-              "crossingFlows": [
-                "4a03eeeb-81bd-5a3f-b949-bcb3ee0ce9db",
-                "2d7a8b31-f7ff-59b9-974f-15e6ff6f53f1",
-                "40d532cc-1853-570b-8bed-237f2c9325c3"
-              ]
+              "hasOpenThreats": false
             }
           },
           {
+            "shape": "trust-boundary-box",
+            "id": "24e5137d-1407-54c9-be4a-845b4d6777c8",
+            "zIndex": -1,
             "position": {
               "x": 610,
-              "y": 20
+              "y": 30
             },
             "size": {
-              "width": 280,
-              "height": 300
+              "width": 360,
+              "height": 400
             },
             "attrs": {
               "label": {
                 "text": "Internal zone"
               }
             },
-            "visible": true,
-            "shape": "trust-boundary-box",
-            "zIndex": -1,
-            "id": "24e5137d-1407-54c9-be4a-845b4d6777c8",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "Internal zone",
               "description": "",
               "isTrustBoundary": true,
-              "hasOpenThreats": false,
-              "containedElements": [
-                "aec555ae-6d4c-50d0-8afb-fada4409e115",
-                "3418b46b-5676-572b-b2a7-ba1eb0404057"
-              ],
-              "crossingFlows": [
-                "2d7a8b31-f7ff-59b9-974f-15e6ff6f53f1",
-                "40d532cc-1853-570b-8bed-237f2c9325c3"
-              ]
+              "hasOpenThreats": false
             }
           },
           {
+            "shape": "actor",
+            "id": "47185f16-3642-5e20-9abf-92bb71781920",
+            "zIndex": 1,
             "position": {
               "x": 0,
               "y": 10
@@ -104,9 +88,6 @@
                 "strokeWidth": 1.5
               }
             },
-            "visible": true,
-            "shape": "actor",
-            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -172,24 +153,19 @@
               },
               "items": [
                 {
-                  "group": "top",
-                  "id": "bd97c820-1f8c-478e-9d99-99f80358a8ec"
+                  "group": "top"
                 },
                 {
-                  "group": "right",
-                  "id": "278387b7-a188-4acf-a985-48780114b5d0"
+                  "group": "right"
                 },
                 {
-                  "group": "bottom",
-                  "id": "866e4d2e-5c36-46db-a924-9d1dfea55ab0"
+                  "group": "bottom"
                 },
                 {
-                  "group": "left",
-                  "id": "b2fbbe1e-f497-4e3e-acb3-afa7182496be"
+                  "group": "left"
                 }
               ]
             },
-            "id": "47185f16-3642-5e20-9abf-92bb71781920",
             "data": {
               "type": "tm.Actor",
               "name": "Business Customer",
@@ -202,9 +178,12 @@
             }
           },
           {
+            "shape": "process",
+            "id": "e6e7766d-bf3f-55e0-9d60-56016bf97aaf",
+            "zIndex": 1,
             "position": {
-              "x": 225,
-              "y": 130
+              "x": 200,
+              "y": 60
             },
             "size": {
               "width": 95,
@@ -212,16 +191,13 @@
             },
             "attrs": {
               "text": {
-                "text": "Customer Portal"
+                "text": "Customer BFF"
               },
               "body": {
                 "stroke": "#333333",
                 "strokeWidth": 1.5
               }
             },
-            "visible": true,
-            "shape": "process",
-            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -287,27 +263,22 @@
               },
               "items": [
                 {
-                  "group": "top",
-                  "id": "21dd1815-5094-4d94-9960-784ed88402ff"
+                  "group": "top"
                 },
                 {
-                  "group": "right",
-                  "id": "35b44eeb-8223-4a4b-840b-37bb215c5dd8"
+                  "group": "right"
                 },
                 {
-                  "group": "bottom",
-                  "id": "20d93c85-02dd-424c-abb7-8060bcf239f5"
+                  "group": "bottom"
                 },
                 {
-                  "group": "left",
-                  "id": "4577b371-13c4-4c54-8059-eaed5fa94b41"
+                  "group": "left"
                 }
               ]
             },
-            "id": "b70cf332-0421-5b91-993b-48d4137e9b1d",
             "data": {
               "type": "tm.Process",
-              "name": "Customer Portal",
+              "name": "Customer BFF",
               "description": "",
               "outOfScope": false,
               "reasonOutOfScope": "",
@@ -317,9 +288,122 @@
             }
           },
           {
+            "shape": "process",
+            "id": "4f4162f0-46bc-507a-b90e-2cc9d17859b8",
+            "zIndex": 1,
             "position": {
-              "x": 395,
-              "y": 130
+              "x": 200,
+              "y": 230
+            },
+            "size": {
+              "width": 95,
+              "height": 95
+            },
+            "attrs": {
+              "text": {
+                "text": "API Gateway"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5
+              }
+            },
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top"
+                },
+                {
+                  "group": "right"
+                },
+                {
+                  "group": "bottom"
+                },
+                {
+                  "group": "left"
+                }
+              ]
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "API Gateway",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "process",
+            "id": "ce703849-4145-5b90-9a71-ae57b5833e14",
+            "zIndex": 1,
+            "position": {
+              "x": 380,
+              "y": 230
             },
             "size": {
               "width": 95,
@@ -334,9 +418,6 @@
                 "strokeWidth": 1.5
               }
             },
-            "visible": true,
-            "shape": "process",
-            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -402,24 +483,19 @@
               },
               "items": [
                 {
-                  "group": "top",
-                  "id": "83516167-a5cf-4cc5-946c-7f93a03db2bd"
+                  "group": "top"
                 },
                 {
-                  "group": "right",
-                  "id": "da27776c-a750-4573-91cb-2f1ece787fdc"
+                  "group": "right"
                 },
                 {
-                  "group": "bottom",
-                  "id": "7f7f4f12-1763-422e-8307-397147f8ac3d"
+                  "group": "bottom"
                 },
                 {
-                  "group": "left",
-                  "id": "ec7c1a2e-3f5a-4b81-a345-e5b7d9cc7eac"
+                  "group": "left"
                 }
               ]
             },
-            "id": "ce703849-4145-5b90-9a71-ae57b5833e14",
             "data": {
               "type": "tm.Process",
               "name": "Shipment API",
@@ -432,9 +508,122 @@
             }
           },
           {
+            "shape": "process",
+            "id": "205e41e7-dcf0-5f2d-958b-87edee19004b",
+            "zIndex": 1,
             "position": {
-              "x": 740,
-              "y": 45
+              "x": 640,
+              "y": 60
+            },
+            "size": {
+              "width": 95,
+              "height": 95
+            },
+            "attrs": {
+              "text": {
+                "text": "Assistant Gateway"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5
+              }
+            },
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top"
+                },
+                {
+                  "group": "right"
+                },
+                {
+                  "group": "bottom"
+                },
+                {
+                  "group": "left"
+                }
+              ]
+            },
+            "data": {
+              "type": "tm.Process",
+              "name": "Assistant Gateway",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "process",
+            "id": "aec555ae-6d4c-50d0-8afb-fada4409e115",
+            "zIndex": 1,
+            "position": {
+              "x": 830,
+              "y": 150
             },
             "size": {
               "width": 95,
@@ -449,9 +638,6 @@
                 "strokeWidth": 1.5
               }
             },
-            "visible": true,
-            "shape": "process",
-            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -517,24 +703,19 @@
               },
               "items": [
                 {
-                  "group": "top",
-                  "id": "91d53760-4a04-4b4e-93c0-ba5e91dc8837"
+                  "group": "top"
                 },
                 {
-                  "group": "right",
-                  "id": "41fc47aa-1112-4822-97aa-6153d703a036"
+                  "group": "right"
                 },
                 {
-                  "group": "bottom",
-                  "id": "55d7555d-d8b5-474b-b945-7819a3fa196c"
+                  "group": "bottom"
                 },
                 {
-                  "group": "left",
-                  "id": "e3989af7-d9af-4970-b373-8d6a576712f8"
+                  "group": "left"
                 }
               ]
             },
-            "id": "aec555ae-6d4c-50d0-8afb-fada4409e115",
             "data": {
               "type": "tm.Process",
               "name": "Dispatch Service",
@@ -547,9 +728,12 @@
             }
           },
           {
+            "shape": "store",
+            "id": "3418b46b-5676-572b-b2a7-ba1eb0404057",
+            "zIndex": 1,
             "position": {
-              "x": 650,
-              "y": 235
+              "x": 640,
+              "y": 330
             },
             "size": {
               "width": 140,
@@ -558,11 +742,14 @@
             "attrs": {
               "text": {
                 "text": "Event Queue"
+              },
+              "topLine": {
+                "stroke": "#333333"
+              },
+              "bottomLine": {
+                "stroke": "#333333"
               }
             },
-            "visible": true,
-            "shape": "store",
-            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -628,24 +815,19 @@
               },
               "items": [
                 {
-                  "group": "top",
-                  "id": "d35b5521-6377-41fe-ba5b-9f7c9c993c98"
+                  "group": "top"
                 },
                 {
-                  "group": "right",
-                  "id": "dab4d681-c79c-4a64-af97-47d3957e9040"
+                  "group": "right"
                 },
                 {
-                  "group": "bottom",
-                  "id": "631e6aae-f8d2-4403-8984-82938bc1f6a8"
+                  "group": "bottom"
                 },
                 {
-                  "group": "left",
-                  "id": "d8546050-8238-4579-95ae-c2558d33c519"
+                  "group": "left"
                 }
               ]
             },
-            "id": "3418b46b-5676-572b-b2a7-ba1eb0404057",
             "data": {
               "type": "tm.Store",
               "name": "Event Queue",
@@ -659,30 +841,60 @@
           },
           {
             "shape": "flow",
+            "id": "ccbe5a7d-161a-5cb9-8995-6d8ed1602a34",
+            "zIndex": 2,
+            "connector": "smooth",
             "attrs": {
               "line": {
                 "stroke": "#333333",
+                "strokeWidth": 1.5,
                 "targetMarker": {
                   "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
+                }
               }
             },
-            "width": 200,
-            "height": 100,
-            "zIndex": 2,
-            "connector": "smooth",
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Books and tracks shipments",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "source": {
+              "cell": "47185f16-3642-5e20-9abf-92bb71781920"
+            },
+            "target": {
+              "cell": "e6e7766d-bf3f-55e0-9d60-56016bf97aaf"
+            },
             "data": {
               "type": "tm.Flow",
               "name": "Books and tracks shipments",
               "description": "",
               "outOfScope": false,
-              "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "isTrustBoundary": false,
               "isBidirectional": false,
               "isEncrypted": true,
               "isPublicNetwork": true,
@@ -702,34 +914,25 @@
                   "score": ""
                 }
               ],
-              "trustBoundaryIds": [
-                "2aa987d7-7acd-5711-953d-9a6584ee175b"
-              ],
-              "threatFrequency": {
-                "tampering": 1,
-                "informationDisclosure": 0,
-                "denialOfService": 0
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "ca052517-eeab-589f-8f1d-1504795be172",
+            "zIndex": 2,
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                }
               }
             },
             "labels": [
               {
-                "attrs": {
-                  "label": {
-                    "text": "Data Flow"
-                  },
-                  "labelText": {
-                    "text": "Books and tracks shipments",
-                    "textAnchor": "middle",
-                    "textVerticalAnchor": "middle"
-                  },
-                  "labelBody": {
-                    "ref": "labelText",
-                    "refRx": "50%",
-                    "refRy": "60%",
-                    "fill": "#fff",
-                    "strokeWidth": 0
-                  }
-                },
                 "markup": [
                   {
                     "tagName": "ellipse",
@@ -740,52 +943,7 @@
                     "selector": "labelText"
                   }
                 ],
-                "position": 0.5
-              }
-            ],
-            "id": "4a03eeeb-81bd-5a3f-b949-bcb3ee0ce9db",
-            "source": {
-              "cell": "47185f16-3642-5e20-9abf-92bb71781920"
-            },
-            "target": {
-              "cell": "b70cf332-0421-5b91-993b-48d4137e9b1d"
-            }
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                }
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 2,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Calls",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": true,
-              "isPublicNetwork": false,
-              "protocol": "HTTPS",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              {
                 "attrs": {
-                  "label": {
-                    "text": "Data Flow"
-                  },
                   "labelText": {
                     "text": "Calls",
                     "textAnchor": "middle",
@@ -799,6 +957,60 @@
                     "strokeWidth": 0
                   }
                 },
+                "position": 0.5
+              }
+            ],
+            "source": {
+              "cell": "e6e7766d-bf3f-55e0-9d60-56016bf97aaf"
+            },
+            "target": {
+              "cell": "4f4162f0-46bc-507a-b90e-2cc9d17859b8"
+            },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Calls",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "116c2e1c-f762-5b21-9e0b-c211581d4227",
+                  "title": "Access tokens readable by page scripts",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Capstone judgement on 'Calls'.",
+                  "mitigation": "ADR-0038: tokens stay in the BFF; the browser holds only a session cookie.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 0,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "5d4b76e8-e443-50d3-83af-bfe5d5e67202",
+            "zIndex": 2,
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
                 "markup": [
                   {
                     "tagName": "ellipse",
@@ -809,43 +1021,270 @@
                     "selector": "labelText"
                   }
                 ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Forwards checked calls",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
                 "position": 0.5
               }
             ],
-            "id": "61ba5a08-e0ff-5bf2-afc6-8e70e3a429a5",
             "source": {
-              "cell": "b70cf332-0421-5b91-993b-48d4137e9b1d"
+              "cell": "4f4162f0-46bc-507a-b90e-2cc9d17859b8"
             },
             "target": {
               "cell": "ce703849-4145-5b90-9a71-ae57b5833e14"
+            },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Forwards checked calls",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "c73b4e87-cc6b-5fa9-90e6-4d4e3def552e",
+                  "title": "Calls reach the Shipment API around the gateway",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "Capstone judgement on 'Forwards checked calls'.",
+                  "mitigation": "ADR-0020: the API answers only the gateway; client identity headers removed first.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 0,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false
             }
           },
           {
             "shape": "flow",
+            "id": "2753656f-3527-519e-9654-db269a594b6c",
+            "zIndex": 2,
+            "connector": "smooth",
             "attrs": {
               "line": {
                 "stroke": "#333333",
+                "strokeWidth": 1.5,
                 "targetMarker": {
                   "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
+                }
               }
             },
-            "width": 200,
-            "height": 100,
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Asks the support assistant",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "source": {
+              "cell": "e6e7766d-bf3f-55e0-9d60-56016bf97aaf"
+            },
+            "target": {
+              "cell": "205e41e7-dcf0-5f2d-958b-87edee19004b"
+            },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Asks the support assistant",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "85715952-8ed0-55ec-8d41-10d78313fd66",
+                  "title": "Assistant shows others' shipments",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "Capstone judgement on 'Asks the support assistant'.",
+                  "mitigation": "C11 C12 C13 proven on the bench only. Risk R09 stays open until they run here.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 0,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "5e00eb47-a548-58aa-9ab8-0a39b3310efa",
             "zIndex": 2,
             "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Reads the caller's shipment status",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "source": {
+              "cell": "205e41e7-dcf0-5f2d-958b-87edee19004b"
+            },
+            "target": {
+              "cell": "aec555ae-6d4c-50d0-8afb-fada4409e115"
+            },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Reads the caller's shipment status",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "HTTPS",
+              "threats": [
+                {
+                  "id": "af439c41-ff78-5cdf-9d67-f4f91a477c1c",
+                  "title": "The model chooses whose shipment is read",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Capstone judgement on 'Reads the caller's shipment status'.",
+                  "mitigation": "ADR-0034: Tool Policy decides every call, default deny; account from the session.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 0,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "2d7a8b31-f7ff-59b9-974f-15e6ff6f53f1",
+            "zIndex": 2,
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                }
+              }
+            },
+            "labels": [
+              {
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
+                  },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
+                  "labelText": {
+                    "text": "Publishes booking events",
+                    "textAnchor": "middle",
+                    "textVerticalAnchor": "middle"
+                  },
+                  "labelBody": {
+                    "ref": "labelText",
+                    "refRx": "50%",
+                    "refRy": "60%",
+                    "fill": "#fff",
+                    "strokeWidth": 0
+                  }
+                },
+                "position": 0.5
+              }
+            ],
+            "source": {
+              "cell": "ce703849-4145-5b90-9a71-ae57b5833e14"
+            },
+            "target": {
+              "cell": "3418b46b-5676-572b-b2a7-ba1eb0404057"
+            },
             "data": {
               "type": "tm.Flow",
               "name": "Publishes booking events",
               "description": "",
               "outOfScope": false,
-              "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": false,
+              "isTrustBoundary": false,
               "isBidirectional": false,
               "isEncrypted": true,
               "isPublicNetwork": false,
@@ -865,24 +1304,38 @@
                   "score": ""
                 }
               ],
-              "trustBoundaryIds": [
-                "2aa987d7-7acd-5711-953d-9a6584ee175b",
-                "24e5137d-1407-54c9-be4a-845b4d6777c8"
-              ],
-              "threatFrequency": {
-                "tampering": 1,
-                "informationDisclosure": 0,
-                "denialOfService": 0
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "40d532cc-1853-570b-8bed-237f2c9325c3",
+            "zIndex": 2,
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                }
               }
             },
             "labels": [
               {
-                "attrs": {
-                  "label": {
-                    "text": "Data Flow"
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
                   },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
                   "labelText": {
-                    "text": "Publishes booking events",
+                    "text": "Reads tracking status",
                     "textAnchor": "middle",
                     "textVerticalAnchor": "middle"
                   },
@@ -894,54 +1347,22 @@
                     "strokeWidth": 0
                   }
                 },
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "position": 0.5
               }
             ],
-            "id": "2d7a8b31-f7ff-59b9-974f-15e6ff6f53f1",
             "source": {
               "cell": "ce703849-4145-5b90-9a71-ae57b5833e14"
             },
             "target": {
-              "cell": "3418b46b-5676-572b-b2a7-ba1eb0404057"
-            }
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
+              "cell": "aec555ae-6d4c-50d0-8afb-fada4409e115"
             },
-            "width": 200,
-            "height": 100,
-            "zIndex": 2,
-            "connector": "smooth",
             "data": {
               "type": "tm.Flow",
               "name": "Reads tracking status",
               "description": "",
               "outOfScope": false,
-              "isTrustBoundary": false,
               "reasonOutOfScope": "",
-              "hasOpenThreats": true,
+              "isTrustBoundary": false,
               "isBidirectional": false,
               "isEncrypted": true,
               "isPublicNetwork": false,
@@ -961,24 +1382,38 @@
                   "score": ""
                 }
               ],
-              "trustBoundaryIds": [
-                "2aa987d7-7acd-5711-953d-9a6584ee175b",
-                "24e5137d-1407-54c9-be4a-845b4d6777c8"
-              ],
-              "threatFrequency": {
-                "tampering": 0,
-                "informationDisclosure": 0,
-                "denialOfService": 1
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "shape": "flow",
+            "id": "4ad23a60-00ec-523b-a41e-e795c06a852c",
+            "zIndex": 2,
+            "connector": "smooth",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "targetMarker": {
+                  "name": "block"
+                }
               }
             },
             "labels": [
               {
-                "attrs": {
-                  "label": {
-                    "text": "Data Flow"
+                "markup": [
+                  {
+                    "tagName": "ellipse",
+                    "selector": "labelBody"
                   },
+                  {
+                    "tagName": "text",
+                    "selector": "labelText"
+                  }
+                ],
+                "attrs": {
                   "labelText": {
-                    "text": "Reads tracking status",
+                    "text": "Consumes events",
                     "textAnchor": "middle",
                     "textVerticalAnchor": "middle"
                   },
@@ -990,35 +1425,55 @@
                     "strokeWidth": 0
                   }
                 },
-                "markup": [
-                  {
-                    "tagName": "ellipse",
-                    "selector": "labelBody"
-                  },
-                  {
-                    "tagName": "text",
-                    "selector": "labelText"
-                  }
-                ],
                 "position": 0.5
               }
             ],
-            "id": "40d532cc-1853-570b-8bed-237f2c9325c3",
             "source": {
-              "cell": "ce703849-4145-5b90-9a71-ae57b5833e14"
-            },
-            "target": {
               "cell": "aec555ae-6d4c-50d0-8afb-fada4409e115"
             },
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
+            "target": {
+              "cell": "3418b46b-5676-572b-b2a7-ba1eb0404057"
+            },
+            "data": {
+              "type": "tm.Flow",
+              "name": "Consumes events",
+              "description": "",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "isTrustBoundary": false,
+              "isBidirectional": false,
+              "isEncrypted": true,
+              "isPublicNetwork": false,
+              "protocol": "AMQP",
+              "threats": [
+                {
+                  "id": "b46d0b64-bc1b-5957-ab8f-3aed2845446d",
+                  "title": "Another reader alters events before dispatch reads them",
+                  "status": "Mitigated",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Capstone judgement on 'Consumes events'.",
+                  "mitigation": "C03 mutual TLS: only named services connect to the queue.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 0,
+                  "score": ""
+                },
+                {
+                  "id": "7ccc1a92-10a8-5a51-9bf7-60dab62a5590",
+                  "title": "Dispatch falls behind the queue",
+                  "status": "Mitigated",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Capstone judgement on 'Consumes events'.",
+                  "mitigation": "C08: events wait in the queue and none are lost. Stale tracking stays with R01.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 0,
+                  "score": ""
+                }
               ],
-              "name": null
+              "hasOpenThreats": false
             }
           }
         ]
