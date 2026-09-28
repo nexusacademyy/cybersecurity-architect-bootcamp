@@ -7,3 +7,7 @@
   `data/` is git-ignored. Checked by `checks/matrix.sh` (Section 20).
 - CIS Controls and ISO/IEC 27002 columns are not checked here: we hold no machine-readable
   copy we may redistribute. Add them from your own licensed copy; this check does not vouch.
+- `params.yaml` - Kestrel's values for the organization-defined parameters (ODPs) of the matrix's
+  ids; unset = still open. Checked by `checks/params.sh` (wrong parameter id, a value that is not
+  one of the catalogue's choices). `checks/oscal.py` reads the catalogue as data (`about`, `show`,
+  `resolved`, `params`); NIST's resolved MODERATE catalogue is pinned in `sources.conf` (Section 21).

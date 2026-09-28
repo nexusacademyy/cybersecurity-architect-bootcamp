@@ -1,0 +1,17 @@
+# controls/params.yaml - Kestrel Freight (fictional): values for the organization-defined
+# parameters (ODPs) of the SP 800-53 Rev.5 ids in controls/matrix.yaml. Unset = still open.
+params:
+  SC-8:
+    sc-08_odp: [confidentiality, integrity]
+  SC-8(1):
+    sc-08.01_odp: [prevent unauthorized disclosure of information, detect changes to information]
+  IA-9:
+    ia-09_odp: every internal service that calls another service (C03, ADR-0011)
+  SC-7:
+    sc-07_odp: [logically]
+  SC-7(5):
+    sc-07.05_odp.01: [at managed interfaces]
+  AU-9:
+    au-09_odp: the log architecture's own administrators, never a team that runs the workload
+  AU-11:
+    au-11_odp: the period set per log class, with its owner, in the central log architecture
