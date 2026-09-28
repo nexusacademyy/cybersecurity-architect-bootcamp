@@ -1,0 +1,54 @@
+# review/claims.yaml - what this repository shows I can do, and where the proof is.
+# checks/evidence.py checks every line. EVIDENCE.md is generated from this file.
+index: 1.0.0
+provenance: >-
+  Coursework. Kestrel Freight is a fictional company invented for the course;
+  no employer's or client's architecture is described here.
+claims:
+  - id: E01
+    tests: judgement
+    claim: I record decisions with the options I rejected and why
+    files: [decisions/0038-customer-platform-bff.md, decisions/0041-every-check-before-release.md]
+    checks: [decisions]
+  - id: E02
+    tests: judgement
+    claim: I accept risk in writing, with an owner and an expiry date
+    files: [risk/register.yaml, exceptions/register.yaml]
+    checks: [risk, exceptions]
+  - id: E03
+    tests: communication
+    claim: My diagrams are generated from one model, so they cannot drift
+    files: [model/workspace.dsl, model/diagrams/]
+    checks: [model, diagrams]
+  - id: E04
+    tests: communication
+    claim: I run architecture reviews and keep a written record
+    files: [review/checklist.yaml, review/records/capstone-control-register.md]
+    checks: [structure]
+  - id: E05
+    tests: breadth
+    claim: I threat-model a design and carry threats across a change
+    files: [threat-models/shipment-api.json, threat-models/tm.py]
+    checks: [threats]
+  - id: E06
+    tests: breadth
+    claim: I write sign-in and access decisions as policy with tests
+    files: [policy/identity/realm.rego, policy/identity/realm_test.rego]
+    checks: [policy, realm]
+  - id: E07
+    tests: breadth
+    claim: I select controls from a catalogue and trace each to the business
+    files: [controls/register.yaml, controls/matrix.yaml]
+    checks: [matrix, traceability, oscal]
+  - id: E08
+    tests: breadth
+    claim: I sign what we build and verify it before it is deployed
+    files: [decisions/0028-sign-by-digest.md, decisions/0029-deploy-gate.md]
+    checks: [signing, deploygate]
+    status: design-only
+    note: its checks need the registry bench; run them before you show this claim
+  - id: E09
+    tests: breadth
+    claim: I put an AI feature's tools behind a policy decision
+    files: [ai/policy/tools.rego, decisions/0034-tool-calls-decided-by-policy.md]
+    checks: [aitools]
