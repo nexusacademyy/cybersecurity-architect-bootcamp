@@ -38,3 +38,8 @@ controls:
     where: Depot OT boundary
     serves: [A6]
     status: designed, each depot builds it
+  - id: C11
+    name: Local model behind a gateway
+    where: Support Assistant
+    serves: [A4]
+    status: bench only
