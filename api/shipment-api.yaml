@@ -39,6 +39,7 @@ paths:
         "200": {description: the shipment}
         "401": {description: no valid token}
         "403": {description: not your shipment}
+        "429": {description: over the tracking limit}
   /bookings:
     post:
       operationId: createBooking
