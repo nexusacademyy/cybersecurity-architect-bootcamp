@@ -4,23 +4,23 @@
     "metadata": {
       "title": "Kestrel Freight (fictional) - security controls by component",
       "last-modified": "2026-09-28T04:45:19Z",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "oscal-version": "1.2.1"
     },
     "components": [
       {
-        "uuid": "910c79a7-87c5-5d4a-b257-df7260519c7b",
+        "uuid": "8d7a0228-e35f-5fbe-b477-3fb992505547",
         "type": "service",
-        "title": "Customer Portal",
-        "description": "Kestrel Freight (fictional): Customer Portal.",
+        "title": "Customer BFF",
+        "description": "Kestrel Freight (fictional): Customer BFF.",
         "control-implementations": [
           {
-            "uuid": "1cc2597b-b314-5cca-971e-ef600f6ebaa7",
+            "uuid": "23d0e4fd-2b12-5d87-ad78-299c2cb0ca51",
             "source": "trestle://catalogs/nist-800-53/catalog.json",
             "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
             "implemented-requirements": [
               {
-                "uuid": "baa5f2b0-b01c-5f54-a0b7-d07730d7a9e0",
+                "uuid": "f716f5f4-edd6-5fa5-a401-f330ed832fd7",
                 "control-id": "ia-8",
                 "description": "C01 Customer login, OpenID Connect",
                 "props": [
@@ -483,6 +483,210 @@
                     "values": [
                       "the period set per log class, with its owner, in the central log architecture"
                     ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "9d78826b-da71-5e4d-b165-c22ddade578e",
+        "type": "service",
+        "title": "Assistant Gateway",
+        "description": "Kestrel Freight (fictional): Assistant Gateway.",
+        "control-implementations": [
+          {
+            "uuid": "d8732e76-4f4b-5cf3-a123-b94d61eb2d9c",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "1c19bd22-8f6a-5cab-896a-7ead4260168a",
+                "control-id": "ir-4",
+                "description": "C14 Assistant tools switch, tested monthly (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C14"
+                  }
+                ]
+              },
+              {
+                "uuid": "9f51fd7b-3e9e-5d98-bc26-f4b67f722ca0",
+                "control-id": "ir-3",
+                "description": "C14 Assistant tools switch, tested monthly (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C14"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "7039d3ee-6c75-53e5-91ee-81ad6fe57d38",
+        "type": "service",
+        "title": "Build platform",
+        "description": "Kestrel Freight (fictional): Build platform.",
+        "control-implementations": [
+          {
+            "uuid": "2a72b211-12e0-5fe4-b8a3-2e3060e33f47",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "f345161a-1c1a-53e7-9c4f-1ab32512683f",
+                "control-id": "sr-3",
+                "description": "C15 Dependencies pinned, mirrored, approved (paper - DEP-1 to DEP-3 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C15"
+                  }
+                ]
+              },
+              {
+                "uuid": "118ad021-8c7f-54f7-bf86-22ecd48fc4f8",
+                "control-id": "sr-11",
+                "description": "C15 Dependencies pinned, mirrored, approved (paper - DEP-1 to DEP-3 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C15"
+                  }
+                ]
+              },
+              {
+                "uuid": "2b7e8bcd-4852-588b-8cd1-b46937ee8f85",
+                "control-id": "cm-3",
+                "description": "C15 Dependencies pinned, mirrored, approved (paper - DEP-1 to DEP-3 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C15"
+                  }
+                ]
+              },
+              {
+                "uuid": "270eefe6-08f5-52f6-a1dc-08897e75a763",
+                "control-id": "sr-4",
+                "description": "C17 Build provenance, SLSA Build L2 and L3 (paper - BLD-1 and BLD-2 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C17"
+                  }
+                ]
+              },
+              {
+                "uuid": "edff0eae-f558-56e2-a595-a89389e39545",
+                "control-id": "cm-14",
+                "description": "C17 Build provenance, SLSA Build L2 and L3 (paper - BLD-1 and BLD-2 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C17"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "32cb4832-afd3-5a57-b49b-0fa55f81f8fe",
+        "type": "service",
+        "title": "Procurement",
+        "description": "Kestrel Freight (fictional): Procurement.",
+        "control-implementations": [
+          {
+            "uuid": "96275a50-5f5e-58de-8bc0-f46d6f27b9ca",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "65330685-0636-5860-8dda-191bce057390",
+                "control-id": "sa-4",
+                "description": "C16 Supplier security schedule in contracts (paper - SUP-1 to SUP-3 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C16"
+                  }
+                ]
+              },
+              {
+                "uuid": "44b53358-1836-57f5-9d2d-eda9c13a2367",
+                "control-id": "sa-9",
+                "description": "C16 Supplier security schedule in contracts (paper - SUP-1 to SUP-3 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C16"
+                  }
+                ]
+              },
+              {
+                "uuid": "dfdaed02-dafb-5b30-b625-67b48625004a",
+                "control-id": "sr-8",
+                "description": "C16 Supplier security schedule in contracts (paper - SUP-1 to SUP-3 (Section 16))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C16"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "50067c4a-85fb-529f-9509-233d050be6ac",
+        "type": "service",
+        "title": "every service",
+        "description": "Kestrel Freight (fictional): every service.",
+        "control-implementations": [
+          {
+            "uuid": "36cc49c2-0618-588c-a1c8-b9f122958e42",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "de4e0977-0aee-5605-b2d9-6860cae6b118",
+                "control-id": "au-3",
+                "description": "C18 One security log format, LOG-1 (paper - every service meets it (Section 17))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C18"
+                  }
+                ]
+              },
+              {
+                "uuid": "0ae661c9-08f8-57cb-914a-9f00516fc2d8",
+                "control-id": "au-8",
+                "description": "C18 One security log format, LOG-1 (paper - every service meets it (Section 17))",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C18"
                   }
                 ]
               }

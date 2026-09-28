@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""exceptions.py - Kestrel's exception register (exceptions/register.yaml) against the five
-files that hold suppressions and against today's date. FAIL: a suppression with no entry,
+"""exceptions.py - Kestrel's exception register (exceptions/register.yaml) against the six
+files that hold suppressions (the sixth: control gaps in controls/register.yaml) and against today's date. FAIL: a suppression with no entry,
 an entry with no suppression, a missing field, a team where a role belongs, an acceptor who
 owns no risk in risk/register.yaml or who proposed it, an expiry the source does not share.
 EXPIRED: past its date - a renewal is a new decision, not an edited date."""
 import datetime, json, re, sys
-reg, dec, gry, cov, ot, risk = (json.loads(a) for a in sys.argv[1:7])
-args = sys.argv[7:]
+reg, dec, gry, cov, ot, risk, ctl = (json.loads(a) for a in sys.argv[1:8])
+args = sys.argv[8:]
 today = datetime.date.fromisoformat(args[args.index("--today") + 1]) if "--today" in args \
     else datetime.date.today()
 found = {}                                            # source ref -> (who, expiry)
@@ -20,6 +20,9 @@ for x in cov.get("gaps", []):
 for z, v in ot["zones"].items():
     if v.get("gap"):
         found[f"ot/model.yaml#{z}"] = (v["gap"]["owner"], str(v["gap"]["until"]))
+for x in ctl["controls"]:
+    if x.get("gap"):
+        found[f"controls/register.yaml#{x['id']}"] = (x["gap"]["owner"], str(x["gap"]["until"]))
 owners = {r["owner"] for r in risk["risks"]}
 for r in risk["risks"]:
     if r.get("response") == "accept":

@@ -15,7 +15,15 @@ controls:
   C11: [PR.IR-01]
   C12: [PR.AA-05]
   C13: [PR.PS-04]
+  C14: [RS.MI-01, ID.IM-02]
+  C15: [ID.RA-09, GV.SC-05]
+  C16: [GV.SC-05, GV.SC-08]
+  C17: [ID.RA-09]
+  C18: [PR.PS-04]
 because:
   C08:
     PR.IR-03: holding bookings through an outage is a resilience mechanism; NIST's reference
       for PR.IR-03 names a whole family, not a control
+  C17:
+    ID.RA-09: NIST's references name no CSF outcome for SR-4 or CM-14; signed provenance is how
+      we assess that the software we run is authentic

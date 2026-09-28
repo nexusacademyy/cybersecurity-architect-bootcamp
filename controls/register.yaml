@@ -3,7 +3,7 @@
 controls:
   - id: C01
     name: Customer login, OpenID Connect
-    where: Customer Portal
+    where: Customer BFF
     serves: [A3, A4]
   - id: C02
     name: Driver token + device certificate
@@ -53,3 +53,34 @@ controls:
     where: Support Assistant
     serves: [A3]
     status: bench only
+  - id: C14
+    name: Assistant tools switch, tested monthly
+    where: Assistant Gateway
+    serves: [A4]
+    status: bench only
+  - id: C15
+    name: Dependencies pinned, mirrored, approved
+    where: Build platform
+    serves: [A2, A3]
+    status: paper - DEP-1 to DEP-3 (Section 16)
+    gap: {what: no hashes, public index direct, no approval record,
+          owner: Platform Engineering Lead, until: 2027-03-31}
+  - id: C16
+    name: Supplier security schedule in contracts
+    where: Procurement
+    serves: [A1, A4]
+    status: paper - SUP-1 to SUP-3 (Section 16)
+    gap: {what: no contract carries the schedule yet, owner: Head of Procurement,
+          until: 2027-06-30}
+  - id: C17
+    name: Build provenance, SLSA Build L2 and L3
+    where: Build platform
+    serves: [A2, A3]
+    status: paper - BLD-1 and BLD-2 (Section 16)
+    gap: {what: bench builds on a laptop with provenance off,
+          owner: Platform Engineering Lead, until: 2027-06-30}
+  - id: C18
+    name: One security log format, LOG-1
+    where: every service
+    serves: [A3, A7]
+    status: paper - every service meets it (Section 17)
