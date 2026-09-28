@@ -1,6 +1,7 @@
 # Kestrel Freight (FICTIONAL) - the cloud organisation as data.
 # Our own format, in AWS Organizations terms. Not an export from any cloud.
-# Draft 3: accounts, services and logs follow the SRA layout (ADR-0012).
+# Draft 4: the customer platform's workloads, and the organisation's own
+# guardrails as service control policies (SCPs) - ADR-0039.
 management_account: kestrel-management
 ous:
   Security: [security-tooling, log-archive, monitoring]
@@ -13,8 +14,10 @@ accounts:
   monitoring:         {owner: security-team, services: [log-search]}
   network:            {owner: platform-team, services: [transit, egress-proxy]}
   shared-services:    {owner: platform-team, services: [identity-center]}
-  platform-prod:      {owner: platform-team, workloads: [portal, driver-gateway, shipment-api]}
-  platform-nonprod:   {owner: platform-team, workloads: [portal, driver-gateway, shipment-api]}
+  platform-prod:      {owner: platform-team, workloads: [customer-bff, api-gateway, shipment-api,
+                       driver-gateway, support-assistant, portal]}  # portal retires by 2027-03-31
+  platform-nonprod:   {owner: platform-team, workloads: [customer-bff, api-gateway, shipment-api,
+                       driver-gateway, support-assistant, portal]}
   sandbox:            {owner: platform-team, workloads: [experiments]}
 delegated_admin:
   guardduty: security-tooling
@@ -24,3 +27,9 @@ delegated_admin:
 logs:
   org-trail: log-archive
   vpc-flow: log-archive
+# SCPs: deny-list guardrails; AWS attaches FullAWSAccess to every entity.
+# attach: root, an OU, or an account.
+scps:
+  deny-leave-org:            {file: cloud/scps/deny-leave-org.json, attach: [root]}
+  region-guard:              {file: cloud/scps/region-guard.json, attach: [root]}
+  protect-security-services: {file: cloud/scps/protect-security-services.json, attach: [root]}
