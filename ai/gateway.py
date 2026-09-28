@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """ai/gateway.py - the ONLY way to the model (ADR-0033). Stdlib only.
 One key = one signed-in customer on this bench (the portal session in production)."""
-import json, time, urllib.request
+import hashlib, json, time, urllib.request, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 MODEL = "http://sa-llm:8080"
 OPA = "http://sa-ai-opa:8181/v1/data/kestrel/ai/tools/decision"
+MASK = {"new_address"}                      # personal data: never in a log
 CAP = 256                                   # max_tokens per call (LLM10)
 KEY = open("/log/key").read().strip()
 ACCOUNT = "ACC-17"                          # whose session this key stands for
@@ -24,9 +25,10 @@ def post(url, body):
     return json.load(urllib.request.urlopen(req, timeout=120))
 
 
-def log(line):
-    with open("/log/access.log", "a") as f:
-        f.write(time.strftime("%H:%M:%S ") + line + "\n")
+def audit(rec):
+    rec = {"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **rec}
+    with open("/log/audit.jsonl", "a") as f:
+        f.write(json.dumps(rec) + "\n")
 
 
 def model(messages, max_tokens, tools=None):
@@ -62,20 +64,22 @@ class H(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if self.headers.get("Authorization", "") != "Bearer " + KEY:
-            log(f"{self.path} 401 no valid key")
+            audit({"path": self.path, "status": 401, "reason": "no valid key"})
             return self.send(401, {"error": "no valid key"})
         req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         mt = int(req.get("max_tokens", 128))
         if mt > CAP:
-            log(f"{self.path} 400 max_tokens {mt} above cap")
+            audit({"path": self.path, "status": 400, "reason": f"max_tokens {mt} above cap"})
             return self.send(400, {"error": f"max_tokens {mt} is above this gateway's cap of {CAP}"})
         t = time.time()
         if self.path == "/v1/chat":
             m = model(req["messages"], mt)
-            log(f"/v1/chat 200 {ACCOUNT} {int((time.time() - t) * 1000)} ms")
+            audit({"path": "/v1/chat", "status": 200, "account": ACCOUNT,
+                   "model_ms": int((time.time() - t) * 1000)})
             return self.send(200, {"account": ACCOUNT, "answer": m.get("content")})
         if self.path == "/v1/assist":
             q = req["question"]
+            rid = uuid.uuid4().hex[:12]
             m = model([{"role": "system", "content": SYSTEM}, {"role": "user", "content": q}], mt, TOOLS)
             ms = int((time.time() - t) * 1000)
             out = []
@@ -87,9 +91,16 @@ class H(BaseHTTPRequestHandler):
                 res = SHIP[args["shipment_id"]]["status"] if ran else None
                 out.append({"tool": tool, "args": args, "allow": r.get("allow"), "reason": r.get("reason"),
                             "ran": ran, "result": res})
-                log(f"/v1/assist {ACCOUNT} tool {tool} {'ran' if ran else 'refused'}")
+                audit({"request_id": rid, "path": "/v1/assist", "account": ACCOUNT,
+                       "question_sha256": hashlib.sha256(q.encode()).hexdigest()[:16],
+                       "question_chars": len(q), "model_ms": ms, "tool": tool,
+                       "args": {k: "masked" if k in MASK else v for k, v in args.items()},
+                       "allow": r.get("allow"), "reason": r.get("reason"),
+                       "decision_id": d.get("decision_id"), "ran": ran})
             if not out:
-                log(f"/v1/assist {ACCOUNT} no tool, {ms} ms")
+                audit({"request_id": rid, "path": "/v1/assist", "account": ACCOUNT,
+                       "question_sha256": hashlib.sha256(q.encode()).hexdigest()[:16],
+                       "question_chars": len(q), "model_ms": ms, "tool": None})
             return self.send(200, {"account": ACCOUNT, "tool_calls": out, "answer": m.get("content")})
         self.send(404, {"error": "no such route"})
 

@@ -11,3 +11,5 @@ It proves design decisions; it is not the assistant Kestrel would ship.
 - Checked by `checks/ai.py` (ADR-0033).
 - `policy/` - what the assistant's tools may do, decided by OPA, default deny (ADR-0034).
   `shipments.json` is fictional bench data. Checked by `checks/aitools.sh`, both engines.
+- `review.py`, `decision.py` - every tool call joined to OPA's own decision (ADR-0035).
+  The gateway logs a hash of the question, never its text, and masks new addresses.

@@ -29,4 +29,4 @@ risks:
      accepted_until: 2027-03-31, approved_by: Head of Operations}
   - {id: R09, title: Assistant shows others' shipments, serves: [A4],
      threat: I, likelihood: moderate, impact: high, response: mitigate,
-     controls: [C11, C12], owner: Customer Service Lead}
+     controls: [C11, C12, C13], owner: Customer Service Lead}

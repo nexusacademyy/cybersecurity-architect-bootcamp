@@ -48,3 +48,8 @@ controls:
     where: Support Assistant
     serves: [A4]
     status: bench only
+  - id: C13
+    name: Tool calls logged with decisions
+    where: Support Assistant
+    serves: [A3]
+    status: bench only
