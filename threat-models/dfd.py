@@ -7,18 +7,24 @@ MODEL = "threat-models/shipment-api.json"
 # element: (kind, name, x, y) - kind is Threat Dragon's own shape
 ELEMENTS = [
     ("actor",   "Business Customer", 0, 10),
-    ("process", "Customer Portal", 225, 130),
-    ("process", "Shipment API", 395, 130),
-    ("process", "Dispatch Service", 740, 45),
-    ("store",   "Event Queue", 650, 235),
+    ("process", "Customer BFF", 200, 60),
+    ("process", "API Gateway", 200, 230),
+    ("process", "Shipment API", 380, 230),
+    ("process", "Assistant Gateway", 640, 60),
+    ("process", "Dispatch Service", 830, 150),
+    ("store",   "Event Queue", 640, 330),
 ]
-ZONES = [("Internet-facing zone", 180, 40, 350, 260), ("Internal zone", 610, 20, 280, 300)]
+ZONES = [("Internet-facing zone", 170, 30, 340, 330), ("Internal zone", 610, 30, 360, 400)]
 # flow: (from, to, name, protocol, encrypted, public network)
 FLOWS = [
-    ("Business Customer", "Customer Portal", "Books and tracks shipments", "HTTPS", True, True),
-    ("Customer Portal", "Shipment API", "Calls", "HTTPS", True, False),
+    ("Business Customer", "Customer BFF", "Books and tracks shipments", "HTTPS", True, True),
+    ("Customer BFF", "API Gateway", "Calls", "HTTPS", True, False),
+    ("API Gateway", "Shipment API", "Forwards checked calls", "HTTPS", True, False),
+    ("Customer BFF", "Assistant Gateway", "Asks the support assistant", "HTTPS", True, False),
+    ("Assistant Gateway", "Dispatch Service", "Reads the caller's shipment status", "HTTPS", True, False),
     ("Shipment API", "Event Queue", "Publishes booking events", "AMQP", True, False),
     ("Shipment API", "Dispatch Service", "Reads tracking status", "HTTPS", True, False),
+    ("Dispatch Service", "Event Queue", "Consumes events", "AMQP", True, False),
 ]
 TYPES = {"actor": "tm.Actor", "process": "tm.Process", "store": "tm.Store"}
 SIZE = {"actor": (130, 60), "process": (95, 95), "store": (140, 60)}
@@ -31,8 +37,14 @@ def cid(name):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, "kestrel/" + name))
 
 
+# capstone: a renamed element changes the cell id; carry its recorded threats across
+CARRY = {"Business Customer->Customer BFF": "Business Customer->Customer Portal"}
+
+
 def build(old):
     keep = {c["id"]: c["data"].get("threats", []) for c in old}
+    for new, was in CARRY.items():
+        keep.setdefault(cid(new), keep.get(cid(was), []))
     cells = []
     for name, x, y, w, h in ZONES:
         cells.append({"shape": "trust-boundary-box", "id": cid(name), "zIndex": -1, "position": {"x": x, "y": y},

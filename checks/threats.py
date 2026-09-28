@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """checks/threats.py - is the Threat Dragon model a threat model yet?
-FAIL: a diagram with no elements; a flow whose name is not a relationship in model/workspace.dsl;
+FAIL: a diagram with no elements; an element or flow whose name is not in model/workspace.dsl;
       a flow crossing a trust boundary unencrypted; a threat with no mitigation.
 OPEN: a boundary-crossing flow with no threat recorded; a threat whose status is Open."""
 import glob, json, sys
@@ -36,6 +36,9 @@ for f in sorted(glob.glob("threat-models/*.json")):
               f"{len(boxes)} trust boundaries, {len(flows)} flows")
         if not nodes:
             say("FAIL", "no elements - an empty diagram is not a threat model")
+        for n in nodes.values():            # capstone: a retired container must leave the diagram too
+            if f'"{n["data"]["name"]}"' not in DSL:
+                say("FAIL", f"element '{n['data']['name']}' is not in model/workspace.dsl")
         threats = [(c["data"]["name"], t) for c in cells for t in c["data"].get("threats", [])]
         for fl in flows:
             name = fl["data"]["name"]

@@ -4,49 +4,70 @@ graph LR
   subgraph diagram ["Deployment View: Shipment Platform - Production"]
     style diagram fill:#ffffff,stroke:#ffffff
 
-    subgraph 39 ["Company phones"]
-      style 39 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
+    subgraph 52 ["Company phones"]
+      style 52 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
 
-      40["<div style='font-weight: bold'>Driver App</div><div style='font-size: 70%; margin-top: 0px'>[Container: Mobile app]</div><div style='font-size: 80%; margin-top:10px'>Jobs and proof of delivery.</div>"]
-      style 40 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+      53["<div style='font-weight: bold'>Driver App</div><div style='font-size: 70%; margin-top: 0px'>[Container: Mobile app]</div><div style='font-size: 80%; margin-top:10px'>Jobs and proof of delivery.</div>"]
+      style 53 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
     end
 
-    subgraph 41 ["Container platform"]
-      style 41 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
+    subgraph 54 ["Container platform"]
+      style 54 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
 
-      subgraph 42 ["Edge network"]
-        style 42 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
+      subgraph 55 ["Edge network"]
+        style 55 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
 
-        43["<div style='font-weight: bold'>Customer Portal</div><div style='font-size: 70%; margin-top: 0px'>[Container: Web app]</div><div style='font-size: 80%; margin-top:10px'>Booking and tracking pages.</div>"]
-        style 43 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-        44["<div style='font-weight: bold'>Shipment API</div><div style='font-size: 70%; margin-top: 0px'>[Container: HTTPS JSON]</div><div style='font-size: 80%; margin-top:10px'>Bookings and tracking for<br />customers.</div>"]
-        style 44 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-        46["<div style='font-weight: bold'>Driver Gateway</div><div style='font-size: 70%; margin-top: 0px'>[Container: HTTPS JSON]</div><div style='font-size: 80%; margin-top:10px'>Serves the driver app.</div>"]
-        style 46 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-      end
-
-      subgraph 48 ["Private network"]
-        style 48 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
-
-        49["<div style='font-weight: bold'>Dispatch Service</div><div style='font-size: 70%; margin-top: 0px'>[Container: Service]</div><div style='font-size: 80%; margin-top:10px'>Jobs, routes, tracking<br />status.</div>"]
-        style 49 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-        51["<div style='font-weight: bold'>Event Queue</div><div style='font-size: 70%; margin-top: 0px'>[Container: Message broker]</div><div style='font-size: 80%; margin-top:10px'>Booking and delivery events.</div>"]
-        style 51 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-        55[("<div style='font-weight: bold'>Shipment Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: SQL database]</div><div style='font-size: 80%; margin-top:10px'>Shipments, proof of delivery.</div>")]
-        style 55 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-        57["<div style='font-weight: bold'>Partner Exchange</div><div style='font-size: 70%; margin-top: 0px'>[Container: Service]</div><div style='font-size: 80%; margin-top:10px'>Talks to partners and depots.</div>"]
+        56["<div style='font-weight: bold'>Customer BFF</div><div style='font-size: 70%; margin-top: 0px'>[Container: Web app]</div><div style='font-size: 80%; margin-top:10px'>New customer platform: pages<br />and session; tokens stay<br />server side.</div>"]
+        style 56 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        57["<div style='font-weight: bold'>API Gateway</div><div style='font-size: 70%; margin-top: 0px'>[Container: Envoy]</div><div style='font-size: 80%; margin-top:10px'>Checks tokens, size and rate<br />on every call.</div>"]
         style 57 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        59["<div style='font-weight: bold'>Shipment API</div><div style='font-size: 70%; margin-top: 0px'>[Container: HTTPS JSON]</div><div style='font-size: 80%; margin-top:10px'>Bookings and tracking for<br />customers.</div>"]
+        style 59 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        61["<div style='font-weight: bold'>Driver Gateway</div><div style='font-size: 70%; margin-top: 0px'>[Container: HTTPS JSON]</div><div style='font-size: 80%; margin-top:10px'>Serves the driver app.</div>"]
+        style 61 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        63["<div style='font-weight: bold'>Egress Proxy</div><div style='font-size: 70%; margin-top: 0px'>[Container: Envoy]</div><div style='font-size: 80%; margin-top:10px'>Lets out only named partner<br />endpoints.</div>"]
+        style 63 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+      end
+
+      subgraph 64 ["Private network"]
+        style 64 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
+
+        65["<div style='font-weight: bold'>Dispatch Service</div><div style='font-size: 70%; margin-top: 0px'>[Container: Service]</div><div style='font-size: 80%; margin-top:10px'>Jobs, routes, tracking<br />status.</div>"]
+        style 65 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        67["<div style='font-weight: bold'>Event Queue</div><div style='font-size: 70%; margin-top: 0px'>[Container: Message broker]</div><div style='font-size: 80%; margin-top:10px'>Booking and delivery events.</div>"]
+        style 67 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        71[("<div style='font-weight: bold'>Shipment Database</div><div style='font-size: 70%; margin-top: 0px'>[Container: SQL database]</div><div style='font-size: 80%; margin-top:10px'>Shipments, proof of delivery.</div>")]
+        style 71 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        73["<div style='font-weight: bold'>Partner Exchange</div><div style='font-size: 70%; margin-top: 0px'>[Container: Service]</div><div style='font-size: 80%; margin-top:10px'>Talks to partners and depots.</div>"]
+        style 73 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        76["<div style='font-weight: bold'>Assistant Gateway</div><div style='font-size: 70%; margin-top: 0px'>[Container: Service]</div><div style='font-size: 80%; margin-top:10px'>The only way to the model;<br />one session, one account.</div>"]
+        style 76 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        79["<div style='font-weight: bold'>Tool Policy</div><div style='font-size: 70%; margin-top: 0px'>[Container: OPA]</div><div style='font-size: 80%; margin-top:10px'>Decides every proposed tool<br />call; default deny.</div>"]
+        style 79 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        subgraph 81 ["Model network"]
+          style 81 fill:#ffffff,stroke:#2b2f36,color:#2b2f36
+
+          82["<div style='font-weight: bold'>Language Model</div><div style='font-size: 70%; margin-top: 0px'>[Container: Model server]</div><div style='font-size: 80%; margin-top:10px'>Local model file, pinned; no<br />route out.</div>"]
+          style 82 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+        end
+
       end
 
     end
 
-    43-. "<div>Calls</div><div style='font-size: 70%'>[HTTPS]</div>" .->44
-    40-. "<div>Syncs jobs and proof of<br />delivery</div><div style='font-size: 70%'>[HTTPS]</div>" .->46
-    44-. "<div>Reads tracking status</div><div style='font-size: 70%'>[HTTPS]</div>" .->49
-    44-. "<div>Publishes booking events</div><div style='font-size: 70%'>[AMQP]</div>" .->51
-    46-. "<div>Publishes delivery events</div><div style='font-size: 70%'>[AMQP]</div>" .->51
-    49-. "<div>Consumes events</div><div style='font-size: 70%'>[AMQP]</div>" .->51
-    49-. "<div>Reads and writes</div><div style='font-size: 70%'>[SQL]</div>" .->55
-    49-. "<div>Hands over legs and status</div><div style='font-size: 70%'>[HTTPS]</div>" .->57
+    56-. "<div>Calls</div><div style='font-size: 70%'>[HTTPS]</div>" .->57
+    57-. "<div>Forwards checked calls</div><div style='font-size: 70%'>[HTTPS]</div>" .->59
+    53-. "<div>Syncs jobs and proof of<br />delivery</div><div style='font-size: 70%'>[HTTPS]</div>" .->61
+    59-. "<div>Reads tracking status</div><div style='font-size: 70%'>[HTTPS]</div>" .->65
+    59-. "<div>Publishes booking events</div><div style='font-size: 70%'>[AMQP]</div>" .->67
+    61-. "<div>Publishes delivery events</div><div style='font-size: 70%'>[AMQP]</div>" .->67
+    65-. "<div>Consumes events</div><div style='font-size: 70%'>[AMQP]</div>" .->67
+    65-. "<div>Reads and writes</div><div style='font-size: 70%'>[SQL]</div>" .->71
+    73-. "<div>Calls partners and depots<br />through</div><div style='font-size: 70%'>[HTTP proxy]</div>" .->63
+    65-. "<div>Hands over legs and status</div><div style='font-size: 70%'>[HTTPS]</div>" .->73
+    56-. "<div>Asks the support assistant</div><div style='font-size: 70%'>[HTTPS]</div>" .->76
+    76-. "<div>Reads the caller's shipment<br />status</div><div style='font-size: 70%'>[HTTPS]</div>" .->65
+    76-. "<div>Asks about each tool call</div><div style='font-size: 70%'>[HTTP]</div>" .->79
+    76-. "<div>Sends the question</div><div style='font-size: 70%'>[HTTP]</div>" .->82
 
   end

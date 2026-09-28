@@ -1,0 +1,24 @@
+@startuml
+title <size:24>System Landscape View</size>\n<size:24>Kestrel (fictional): the depot. No line from the platform to the OT boundary.</size>
+
+set separator none
+left to right direction
+
+<style>
+  root {
+    BackgroundColor: #ffffff
+    FontColor: #444444
+  }
+</style>
+
+!include <C4/C4>
+!include <C4/C4_Context>
+
+System(DepotWarehouseSystem, "Depot Warehouse System", $descr="Legacy, on premises at each depot.", $tags="", $link="")
+System(DepotOTBoundary, "Depot OT Boundary", $descr="The sorting line's only door. No path from the platform.", $tags="", $link="")
+
+Rel(DepotWarehouseSystem, DepotOTBoundary, "Hands the sort plan to", $techn="Conduit K02, depot only", $tags="", $link="")
+
+SHOW_LEGEND(true)
+hide stereotypes
+@enduml

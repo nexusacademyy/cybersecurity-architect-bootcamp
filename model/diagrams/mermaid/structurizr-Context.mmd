@@ -6,16 +6,16 @@ graph LR
 
     1["<div style='font-weight: bold'>Business Customer</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Books and tracks shipments.</div>"]
     style 1 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-    13["<div style='font-weight: bold'>Depot Warehouse System</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Legacy, on premises at each<br />depot.</div>"]
-    style 13 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-    14["<div style='font-weight: bold'>Partner Carrier Systems</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Run subcontracted legs.</div>"]
-    style 14 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-    15["<div style='font-weight: bold'>Customs Broker Systems</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Clear cross-border loads.</div>"]
-    style 15 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
-    16["<div style='font-weight: bold'>Payment Provider</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Takes card payments.</div>"]
-    style 16 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+    18["<div style='font-weight: bold'>Depot Warehouse System</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Legacy, on premises at each<br />depot.</div>"]
+    style 18 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+    19["<div style='font-weight: bold'>Partner Carrier Systems</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Run subcontracted legs.</div>"]
+    style 19 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
     2["<div style='font-weight: bold'>Driver</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Delivers loads with a company<br />phone.</div>"]
     style 2 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+    20["<div style='font-weight: bold'>Customs Broker Systems</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Clear cross-border loads.</div>"]
+    style 20 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+    21["<div style='font-weight: bold'>Payment Provider</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Takes card payments.</div>"]
+    style 21 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
     3["<div style='font-weight: bold'>Dispatcher</div><div style='font-size: 70%; margin-top: 0px'>[Person]</div><div style='font-size: 80%; margin-top:10px'>Plans routes in the office.</div>"]
     style 3 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
     4["<div style='font-weight: bold'>Shipment Platform</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Bookings, tracking, dispatch.</div>"]
@@ -24,9 +24,9 @@ graph LR
     1-. "<div>Books and tracks shipments</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
     2-. "<div>Records jobs and proof of<br />delivery</div><div style='font-size: 70%'>[Touch screen]</div>" .->4
     3-. "<div>Assigns jobs and routes</div><div style='font-size: 70%'>[HTTPS]</div>" .->4
-    4-. "<div>Redirects customer to pay; no<br />card data</div><div style='font-size: 70%'>[HTTPS]</div>" .->16
-    4-. "<div>Hands over legs: names,<br />addresses</div><div style='font-size: 70%'>[HTTPS API]</div>" .->14
-    4-. "<div>Sends customs documents</div><div style='font-size: 70%'>[HTTPS API]</div>" .->15
-    4-. "<div>Exchanges consignment status</div><div style='font-size: 70%'>[SFTP file drop, nightly]</div>" .->13
+    4-. "<div>Redirects customer to pay; no<br />card data</div><div style='font-size: 70%'>[HTTPS]</div>" .->21
+    4-. "<div>Hands over legs: names,<br />addresses</div><div style='font-size: 70%'>[HTTPS API]</div>" .->19
+    4-. "<div>Sends customs documents</div><div style='font-size: 70%'>[HTTPS API]</div>" .->20
+    4-. "<div>Exchanges consignment status</div><div style='font-size: 70%'>[SFTP file drop, nightly]</div>" .->18
 
   end
