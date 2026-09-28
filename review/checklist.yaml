@@ -2,7 +2,7 @@
 # An item FIRES when a design branch changes a path in its `when` list.
 # `check` is a script that must pass. `ask` is a question a person answers
 # in the branch's review record (review/records/). A conversation, not an audit.
-checklist: 1.4.0
+checklist: 1.5.0
 items:
   - id: RV01
     when: ["*"]
@@ -39,3 +39,12 @@ items:
     when: [ai/]
     check: sh checks/aitools.sh
     ask: Does ai/INCIDENT.md still describe how to switch the tools off?
+  - id: RV11
+    when: [model/, controls/, attributes/, risk/]
+    check: sh checks/traceability.sh
+  - id: RV12
+    when: ["*"]
+    check: sh checks/adm.sh
+  - id: RV13
+    when: [model/, controls/, oscal/]
+    check: sh oscal/check.sh

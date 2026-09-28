@@ -1,12 +1,12 @@
 # adm/map.yaml - where each ADM phase leaves its security work here.
 # Kestrel Freight is fictional. Phase names are TOGAF's; the security
 # lines are our own words, not quotes from the standard.
-map: 1.0.0
+map: 1.1.0
 phases:
   - phase: P
     name: Preliminary
     security: how we decide, and the rules every design obeys
-    files: [README.md, adm/map.yaml, toolchain/pins.txt,
+    files: [README.md, adm/map.yaml, toolchain/pins.txt, checks/all.conf,
             decisions/0004-madr-full-template.md,
             decisions/0002-two-rego-engines.md]
   - phase: A
@@ -16,31 +16,28 @@ phases:
   - phase: B
     name: Business Architecture
     security: attributes with a measure, a target and an owner
-    files: [attributes/profile.yaml, risk/register.yaml]
+    files: [attributes/profile.yaml, risk/register.yaml, controls/obligations.yaml]
   - phase: C
     name: Information Systems (Data, Application)
     security: containers, trust zones, who may call whom
-    files: [model/workspace.dsl, checks/boundaries.py]
-    planned: [threat-models/, authz/]
+    files: [model/workspace.dsl, checks/boundaries.py, threat-models/, authz/, api/, identity/, ai/]
   - phase: D
     name: Technology Architecture
     security: where it runs, and every path between places
-    files: [model/deployment.dsl, checks/deployment.py]
-    planned: [iac/, scanners/, ot/]
+    files: [model/deployment.dsl, checks/deployment.py, iac/, scanners/, ot/, network/, egress/,
+            gateway/, mtls/, platform/, cloud/, secrets/, resilience/, images/, deploy/]
   - phase: E
     name: Opportunities and Solutions
     security: options weighed, one chosen, the cost written down
-    files: [decisions/0005-partner-egress-proxy.md]
+    files: [decisions/0005-partner-egress-proxy.md, patterns/]
   - phase: F
     name: Migration Planning
-    security: the order in which controls arrive
-    files: []
-    note: no roadmap yet - Section 8
+    security: the order in which controls arrive - gap and expiry dates carry it
+    files: [controls/register.yaml, exceptions/register.yaml]
   - phase: G
     name: Implementation Governance
     security: checks that fail a change which breaks the design
-    files: [checks/]
-    planned: [policy/, review/, exceptions/]
+    files: [checks/, policy/, review/, exceptions/, supply-chain/]
   - phase: H
     name: Architecture Change Management
     security: versioned changes and superseded decisions
@@ -48,5 +45,4 @@ phases:
   - phase: R
     name: Requirements Management
     security: every control traced to a business attribute
-    files: [controls/register.yaml, checks/traceability.py]
-    planned: [oscal/]
+    files: [controls/register.yaml, checks/traceability.py, oscal/, coverage/]
