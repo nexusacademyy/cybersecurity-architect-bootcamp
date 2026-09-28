@@ -1,0 +1,70 @@
+# coverage/map.yaml - Kestrel Freight (fictional). Which ATT&CK techniques this design
+# answers, with which controls, and who watches. A technique names the THREAT a control
+# is for - no procedures live here. Written against the releases in sources.conf.
+map: 1.0.0
+techniques:
+  - id: T1078
+    why: a stolen customer, driver or partner credential (R04, R05)
+    prevent: [decisions/0009-customer-sign-in.md, decisions/0011-internal-mtls-sidecars.md]
+    d3fend: [D3-MFA, D3-CBAN]
+    detect:
+      - {signal: repeated failed sign-ins per account, source: identity provider events,
+         owner: security-team, status: designed}
+  - id: T1552.001
+    why: a secret copied into a file or an image
+    prevent: [decisions/0023-secrets-in-openbao.md, checks/secrets.py]
+    d3fend: [D3-CRO]
+    detect:
+      - {signal: denied secret reads, source: OpenBao audit device,
+         owner: security-team, status: designed}
+  - id: T1136
+    why: OpenBao holds an account that creates database users (ADR-0025)
+    prevent: [decisions/0025-dynamic-database-credentials.md, checks/dbcreds.py]
+    d3fend: [D3-UAP]
+    detect:
+      - {signal: a database user created by anyone but OpenBao, source: database audit log,
+         owner: security-team, status: designed}
+  - id: T1525
+    why: a changed image behind a trusted name (the moved tag)
+    prevent: [decisions/0028-sign-by-digest.md, decisions/0029-deploy-gate.md]
+    d3fend: [D3-FH, D3-EAL]
+    detect:
+      - {signal: release tag no longer on the signed digest, source: registry,
+         owner: platform-team, status: built, evidence: checks/signing.py}
+      - {signal: a push by anyone but the release pipeline, source: registry push log,
+         owner: platform-team, status: designed}
+  - id: T1195.002
+    why: a dependency or base image with a known flaw
+    prevent: [decisions/0026-sbom-per-image.md, decisions/0027-scan-gate.md]
+    d3fend: [D3-CIA]
+    detect:
+      - {signal: a new High finding with a fix, source: SBOM scan,
+         owner: platform-team, status: built, evidence: checks/vulns.py}
+  - id: T1610
+    why: a container started around the deploy gate
+    prevent: [decisions/0029-deploy-gate.md, decisions/0019-cluster-admission-policy.md]
+    d3fend: [D3-EAL]
+    detect:
+      - {signal: a running container not started from a verified digest, source: engine,
+         owner: platform-team, status: built, evidence: checks/deploygate.py}
+  - id: T1190
+    why: the public API is the front door (Shipment API behind the gateway)
+    prevent: [decisions/0020-api-gateway-validates-tokens.md,
+              decisions/0022-api-contracts-checked.md]
+    d3fend: [D3-ITF]
+    detect:
+      - {signal: gateway refusals counted by reason, source: gateway access log,
+         owner: security-team, status: designed}
+  - id: T1685.002
+    why: storage access logging switched off (scanner decision D02)
+  - id: T1490
+    why: backups deleted or made unusable before an incident
+  - id: T1486
+    why: shipment data encrypted and held to ransom
+gaps:
+  - {id: T1685.002, owner: security-team, expires: 2026-12-31,
+     reason: log architecture designed in this section; built in the capstone (D02)}
+  - {id: T1490, owner: platform-team, expires: 2026-12-31,
+     reason: restore test built in this section}
+  - {id: T1486, owner: platform-team, expires: 2026-12-31,
+     reason: restore test built in this section}
