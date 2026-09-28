@@ -21,6 +21,8 @@ module "customs_documents" {
   name           = "kestrel-prod-customs-documents"
   classification = "confidential"
   owner          = "platform-team"
+  key_admin      = "arn:aws:iam::111122223333:role/kestrel-security-admin"
+  key_user       = "arn:aws:iam::111122223333:role/shipment-api"
 }
 
 module "delivery_photos" {
@@ -28,4 +30,7 @@ module "delivery_photos" {
   name           = "kestrel-prod-delivery-photos"
   classification = "confidential"
   owner          = "platform-team"
+  key_admin      = "arn:aws:iam::111122223333:role/kestrel-security-admin"
+  key_user       = "arn:aws:iam::111122223333:role/driver-gateway"
+  expire_days    = 365 # one year after delivery (Section 15); legal hold during a claim
 }

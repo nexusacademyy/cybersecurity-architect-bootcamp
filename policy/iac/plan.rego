@@ -49,3 +49,24 @@ deny contains msg if {
 	not owner in teams
 	msg := sprintf("PLAN03 %s owner %v is not a Kestrel team", [b.address, owner])
 }
+
+# PLAN04 a confidential bucket is encrypted with its own customer managed
+# key, and that key rotates (D01, Section 15).
+confidential(b) if b.change.after.tags.classification == "confidential"
+
+deny contains msg if {
+	some b in buckets
+	confidential(b)
+	some e in same("aws_s3_bucket_server_side_encryption_configuration", b)
+	some r in e.change.after.rule
+	some d in r.apply_server_side_encryption_by_default
+	d.sse_algorithm != "aws:kms"
+	msg := sprintf("PLAN04 %s: confidential, encrypted with %s", [trim_prefix(b.module_address, "module."), d.sse_algorithm])
+}
+
+deny contains msg if {
+	some b in buckets
+	confidential(b)
+	count([k | some k in same("aws_kms_key", b); k.change.after.enable_key_rotation == true]) == 0
+	msg := sprintf("PLAN04 %s: confidential, no rotating key of its own", [trim_prefix(b.module_address, "module.")])
+}

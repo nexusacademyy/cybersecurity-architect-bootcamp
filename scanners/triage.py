@@ -58,12 +58,17 @@ for p in sorted(Path("iac").rglob("*.tf")):
         if inline.search(line):
             tally["inline"] += 1
             print(f"INLINE   {p}:{no}  {line.strip()}"[:98])
+seen = {cid for (_, cid) in found}
+for d in decs:                      # a decision that matches nothing would hide the next regression
+    if d.get("ids") and not seen & {str(i) for i in d["ids"]}:
+        tally["stale"] += 1
+        print(f"STALE    {d['id']}  {d['gap']}: no finding left - close it"[:98])
 for b in bad:
     tally["invalid"] += 1
     print(b)
-fails = tally["open"] + tally["expired"] + tally["inline"] + tally["invalid"]
+fails = tally["open"] + tally["expired"] + tally["inline"] + tally["invalid"] + tally["stale"]
 print(f"{tally['decided']} decided, {tally['open']} open, {tally['expired']} expired, "
-      f"{tally['inline']} inline, {tally['invalid']} invalid")
+      f"{tally['inline']} inline, {tally['invalid']} invalid, {tally['stale']} stale")
 if fails:
     print("FAIL findings without a live, recorded decision")
     sys.exit(1)
