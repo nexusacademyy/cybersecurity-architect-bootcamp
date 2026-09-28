@@ -1,0 +1,33 @@
+# controls/obligations.yaml - Kestrel Freight (fictional). Which laws reach the platform, and
+# who decides. Decided on paper in Section 21; counsel classifies, the architect designs.
+# This is our reading for a fictional company - not legal advice.
+obligations: 1.0.0
+rows:
+  - law: DORA
+    applies: "no"
+    basis: Art. 2 - not a financial entity, sells no ICT services to one
+    who_decides: Counsel
+    consequence: none today
+    trigger: a contract to provide ICT services to a financial entity
+    owner: Security Architect
+  - law: NIS2
+    applies: open
+    basis: courier services in Annex II - size and national law are counsel's to confirm
+    who_decides: Counsel
+    consequence: design as if it applies - Art. 21(2) measures and the reporting clock
+    trigger: counsel's classification
+    owner: Security Architect
+  - law: AI Act, Art. 50(1)
+    applies: "yes"
+    basis: customers talk to the support assistant
+    who_decides: Counsel
+    consequence: customers are told they are talking to an automated assistant
+    trigger: any AI use in an Annex III area, for example drivers' employment
+    owner: Security Architect
+  - law: Data protection law
+    applies: open
+    basis: consignee names and driver location are personal data
+    who_decides: Counsel
+    consequence: retention per log class, legal floor from counsel
+    trigger: a new kind of personal data in the model
+    owner: Security Architect

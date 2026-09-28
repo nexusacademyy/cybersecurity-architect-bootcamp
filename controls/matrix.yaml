@@ -2,7 +2,7 @@
 # Each register control -> the SP 800-53 Rev.5 ids it implements (catalogue: controls/sources.conf).
 # The MODERATE baseline (SP 800-53B) is our STARTING POINT, not a claim that we meet it.
 # An id outside that baseline is an addition and must say why (added_because).
-matrix: 1.0.0
+matrix: 1.1.0
 catalogue: SP 800-53 Rev.5 5.2.0
 baseline: MODERATE
 rows:
@@ -21,3 +21,12 @@ rows:
   - {control: C11, nist: [SC-7, AC-4]}
   - {control: C12, nist: [AC-3, AC-6]}
   - {control: C13, nist: [AU-2, AU-3, AU-12, AU-9, AU-11]}
+  - {control: C14, nist: [IR-4, IR-3]}
+  - {control: C15, nist: [SR-3, SR-11, CM-3]}
+  - {control: C16, nist: [SA-4, SA-9, SR-8]}
+  - control: C17
+    nist: [SR-4, CM-14]
+    added_because:
+      SR-4: BLD-1 and BLD-2 ask for signed provenance - where and how each image was built
+      CM-14: the deploy gate refuses an image whose signature does not verify (Section 16)
+  - {control: C18, nist: [AU-3, AU-8]}

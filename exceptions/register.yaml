@@ -2,7 +2,7 @@
 # The source file keeps the suppression and the team doing the work; this register
 # names the ROLE that answers for it, who accepted it, and when it ends.
 # accepted_by must own a risk in risk/register.yaml and must not be the proposer.
-register: 1.1.0
+register: 1.2.0
 exceptions:
   - id: EX03
     source: scanners/decisions.yaml#D03
@@ -85,3 +85,30 @@ exceptions:
     compensating: control C05
     expires: 2027-03-31
     reopen_if: the legacy system is kept past its replacement date
+  - id: EX14
+    source: controls/register.yaml#C15
+    what: dependencies not hashed, mirrored or approved
+    owner: Platform Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: images are pinned by digest; exact versions pinned
+    expires: 2027-03-31
+    reopen_if: the package mirror is built
+  - id: EX15
+    source: controls/register.yaml#C16
+    what: no contract carries the security schedule
+    owner: Head of Procurement
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: none - the first renewal carries it
+    expires: 2027-06-30
+    reopen_if: a supplier contract is renewed
+  - id: EX16
+    source: controls/register.yaml#C17
+    what: no build provenance, bench builds on a laptop
+    owner: Platform Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: images are signed and verified at deploy
+    expires: 2027-06-30
+    reopen_if: a hosted build platform is chosen

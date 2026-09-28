@@ -1,13 +1,13 @@
 # Kestrel Freight (fictional) - business attribute profile, Shipment Platform.
 # Our own words. SABSA's attribute catalogue has its own list; we do not copy it.
 profile: kestrel-shipment-platform
-version: 1.1.0
+version: 1.2.0
 drivers:
   - {id: D1, name: Deliveries on time}
   - {id: D2, name: Tracking data customers can trust}
   - {id: D3, name: Partners get what they need and nothing more}
   - {id: D4, name: Depot safety first}
-  - {id: D5, name: Meet our legal obligations, deferred: decided in Section 21}
+  - {id: D5, name: Meet our legal obligations}
 attributes:
   - id: A1
     name: available
@@ -51,6 +51,14 @@ attributes:
     measure: network paths from the platform to the conveyor controllers
     target: 0
     owner: Depot Operations Lead
+  - id: A7
+    name: answerable
+    driver: D5
+    means: For every law that could reach us, someone owns the answer and knows what changes it.
+    measure: rows in controls/obligations.yaml with no owner or no trigger
+    target: 0
+    owner: Security Architect
 changes:
   - {version: 1.0.0, what: First profile from the five business drivers.}
-  - {version: 1.1.0, what: A1 target 60 to 30 minutes - peak-season contract.}
+  - {version: 1.2.0, what: A1 target 60 to 30 minutes - peak-season contract.}
+  - {version: 1.2.0, what: D5 decided - A7 answerable, measured by controls/obligations.yaml.}
