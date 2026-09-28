@@ -1,0 +1,14 @@
+graph LR
+  linkStyle default fill:#ffffff
+
+  subgraph diagram ["System Landscape View"]
+    style diagram fill:#ffffff,stroke:#ffffff
+
+    18["<div style='font-weight: bold'>Depot Warehouse System</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>Legacy, on premises at each<br />depot.</div>"]
+    style 18 fill:#f4f1ea,stroke:#2b2f36,color:#2b2f36
+    22["<div style='font-weight: bold'>Depot OT Boundary</div><div style='font-size: 70%; margin-top: 0px'>[Software System]</div><div style='font-size: 80%; margin-top:10px'>The sorting line's only door.<br />No path from the platform.</div>"]
+    style 22 fill:#f4f1ea,stroke:#c8553d,color:#2b2f36
+
+    18-. "<div>Hands the sort plan to</div><div style='font-size: 70%'>[Conduit K02, depot only]</div>" .->22
+
+  end

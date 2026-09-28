@@ -11,7 +11,8 @@ production = deploymentEnvironment "Production" {
                 "zone" "Internet-facing zone"
                 "network" "sa-edge"
             }
-            containerInstance platform.portal
+            containerInstance platform.bff
+            containerInstance platform.apigw
             containerInstance platform.api
             containerInstance platform.gateway
             containerInstance platform.egress
@@ -25,6 +26,15 @@ production = deploymentEnvironment "Production" {
             containerInstance platform.queue
             containerInstance platform.db
             containerInstance platform.exchange
+            containerInstance platform.assistant
+            containerInstance platform.tools
+            deploymentNode "Model network" "Only the assistant gateway and tool policy reach it." "sa-ai-net" {
+                properties {
+                    "zone" "Internal zone"
+                    "network" "sa-ai-net"
+                }
+                containerInstance platform.llm
+            }
         }
     }
 }

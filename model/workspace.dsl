@@ -13,7 +13,8 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
                 app = container "Driver App" "Jobs and proof of delivery." "Mobile app"
             }
             group "Internet-facing zone" {
-                portal = container "Customer Portal" "Booking and tracking pages." "Web app"
+                bff = container "Customer BFF" "New customer platform: pages and session; tokens stay server side." "Web app"
+                apigw = container "API Gateway" "Checks tokens, size and rate on every call." "Envoy"
                 api = container "Shipment API" "Bookings and tracking for customers." "HTTPS JSON"
                 gateway = container "Driver Gateway" "Serves the driver app." "HTTPS JSON"
                 egress = container "Egress Proxy" "Lets out only named partner endpoints." "Envoy"
@@ -23,17 +24,21 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
                 queue = container "Event Queue" "Booking and delivery events." "Message broker" "Queue"
                 db = container "Shipment Database" "Shipments, proof of delivery." "SQL database" "Database"
                 exchange = container "Partner Exchange" "Talks to partners and depots." "Service"
+                assistant = container "Assistant Gateway" "The only way to the model; one session, one account." "Service"
+                llm = container "Language Model" "Local model file, pinned; no route out." "Model server"
+                tools = container "Tool Policy" "Decides every proposed tool call; default deny." "OPA"
             }
         }
         wms = softwareSystem "Depot Warehouse System" "Legacy, on premises at each depot." "Legacy"
         carriers = softwareSystem "Partner Carrier Systems" "Run subcontracted legs." "External"
         brokers = softwareSystem "Customs Broker Systems" "Clear cross-border loads." "External"
         payments = softwareSystem "Payment Provider" "Takes card payments." "External"
+        otb = softwareSystem "Depot OT Boundary" "The sorting line's only door. No path from the platform." "OT"
 
-        customer -> platform.portal "Books and tracks shipments" "HTTPS" {
+        customer -> platform.bff "Books and tracks shipments" "HTTPS" {
             tags "Crosses trust boundary"
             properties {
-                "authn" "Customer login, OIDC"
+                "authn" "Customer login, OIDC; session cookie"
             }
         }
         driver -> platform.app "Records jobs and proof of delivery" "Touch screen" {
@@ -48,8 +53,18 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
                 "authn" "Staff single sign-on"
             }
         }
-        platform.portal -> platform.api "Calls" "HTTPS"
-        platform.portal -> payments "Redirects customer to pay; no card data" "HTTPS" {
+        platform.bff -> platform.apigw "Calls" "HTTPS"
+        platform.apigw -> platform.api "Forwards checked calls" "HTTPS"
+        platform.bff -> platform.assistant "Asks the support assistant" "HTTPS" {
+            tags "Crosses trust boundary"
+            properties {
+                "authn" "Customer session as the key"
+            }
+        }
+        platform.assistant -> platform.llm "Sends the question" "HTTP"
+        platform.assistant -> platform.tools "Asks about each tool call" "HTTP"
+        platform.assistant -> platform.dispatch "Reads the caller's shipment status" "HTTPS"
+        platform.bff -> payments "Redirects customer to pay; no card data" "HTTPS" {
             tags "Crosses trust boundary,Crosses organisation"
             properties {
                 "authn" "Signed merchant redirect"
@@ -107,6 +122,8 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
             }
         }
 
+        wms -> otb "Hands the sort plan to" "Conduit K02, depot only"
+
         !include deployment.dsl
     }
 
@@ -117,6 +134,10 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
         }
         container platform "Containers" "Kestrel (fictional): trust zones." {
             include *
+            autoLayout lr
+        }
+        systemLandscape "Depot" "Kestrel (fictional): the depot. No line from the platform to the OT boundary." {
+            include wms otb
             autoLayout lr
         }
         deployment platform "Production" "Deployment" "Kestrel (fictional): where it runs." {
@@ -134,6 +155,10 @@ workspace "Kestrel Freight" "FICTIONAL company, invented for this course." {
             }
             element "External" {
                 border dashed
+            }
+            element "OT" {
+                border dashed
+                stroke #c8553d
             }
             element "Queue" {
                 shape pipe
