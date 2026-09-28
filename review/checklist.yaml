@@ -2,7 +2,7 @@
 # An item FIRES when a design branch changes a path in its `when` list.
 # `check` is a script that must pass. `ask` is a question a person answers
 # in the branch's review record (review/records/). A conversation, not an audit.
-checklist: 1.3.0
+checklist: 1.4.0
 items:
   - id: RV01
     when: ["*"]
@@ -35,3 +35,7 @@ items:
   - id: RV09
     when: [cloud/, policy/cloud/, iac/envs/]
     check: sh checks/cloud.sh
+  - id: RV10
+    when: [ai/]
+    check: sh checks/aitools.sh
+    ask: Does ai/INCIDENT.md still describe how to switch the tools off?

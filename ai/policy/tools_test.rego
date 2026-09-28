@@ -27,3 +27,11 @@ test_ungranted_tool_denied if {
 test_no_account_denied if {
 	not decision.allow with input as {"tool": "shipment_status", "shipment_account": "ACC-17"}
 }
+
+test_switch_off_denies_own_shipment if {
+	d := decision with input as own with data.switch.tools as "off"
+	not d.allow
+	d.reason == "tools switched off: incident procedure"
+}
+
+test_switch_on_changes_nothing if decision.allow with input as own with data.switch.tools as "on"

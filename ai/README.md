@@ -13,3 +13,5 @@ It proves design decisions; it is not the assistant Kestrel would ship.
   `shipments.json` is fictional bench data. Checked by `checks/aitools.sh`, both engines.
 - `review.py`, `decision.py` - every tool call joined to OPA's own decision (ADR-0035).
   The gateway logs a hash of the question, never its text, and masks new addresses.
+- `switch.sh off|on` - the tools switch (ADR-0040): off = every tool call denied by policy.
+  `INCIDENT.md` - when to pull it, who is told, the last test; checked by AI08.
