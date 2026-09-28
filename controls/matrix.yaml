@@ -1,0 +1,23 @@
+# controls/matrix.yaml - Kestrel Freight (fictional) control selection matrix.
+# Each register control -> the SP 800-53 Rev.5 ids it implements (catalogue: controls/sources.conf).
+# The MODERATE baseline (SP 800-53B) is our STARTING POINT, not a claim that we meet it.
+# An id outside that baseline is an addition and must say why (added_because).
+matrix: 1.0.0
+catalogue: SP 800-53 Rev.5 5.2.0
+baseline: MODERATE
+rows:
+  - {control: C01, nist: [IA-8]}
+  - {control: C02, nist: [IA-3, IA-5(2)]}
+  - control: C03
+    nist: [SC-8, SC-8(1), IA-9]
+    added_because:
+      IA-9: services prove who they are to each other - the point of C03 (ADR-0011)
+  - {control: C04, nist: [IA-8, AC-2]}
+  - {control: C05, nist: [IA-5(2)]}
+  - {control: C06, nist: [SC-7, SC-7(5)]}
+  - {control: C07, nist: [SI-7]}
+  - {control: C08, nist: [CP-10(2)]}
+  - {control: C10, nist: [AC-4, SC-7]}
+  - {control: C11, nist: [SC-7, AC-4]}
+  - {control: C12, nist: [AC-3, AC-6]}
+  - {control: C13, nist: [AU-2, AU-3, AU-12]}
