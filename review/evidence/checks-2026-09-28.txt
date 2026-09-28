@@ -1,0 +1,48 @@
+# every check in checks/all.conf - Kestrel Freight (fictional)
+commit: d00ee76   uncommitted files: 0   run: 2026-09-28
+PASS     design   structure      0.1s  OK directories: 33 decision records: 41
+PASS     design   decisions      0.0s  OK records: 41 failing: 0
+PASS     design   model          3.9s  OK model/workspace.dsl parses, 0 inspection findings
+PASS     design   diagrams       2.9s  OK 8 diagram sources match the model
+PASS     design   boundaries     1.9s  OK crossings: 13 failing: 0
+PASS     design   deployment     2.1s  OK checks: 16 failing: 0 open: 0
+PASS     design   threats        0.0s  threats: 9 failing: 0 open: 2
+PASS     design   attributes     0.8s  profile 1.2.0 attributes: 7 failing: 0 open: 0
+PASS     design   risk           1.6s  register 1.0.0 risks: 9 failing: 0 open: 2
+PASS     design   heat           0.8s  risks: 9 outside appetite: 6 failing: 0
+PASS     design   traceability   0.8s  controls: 17 failing: 0 open: 9 profile 1.2.0
+PASS     design   adm            0.4s  map 1.1.0 phases: 10 files: 48 failing: 0 open: 0
+PASS     design   patterns       0.0s  OK patterns: 6 failing: 0 open: 0
+PASS     controls matrix         1.5s  rows: 17 ids: 36 in MODERATE: 33 added: 3 failing: 0
+PASS     controls params         1.0s  parameters: 58 set: 7 open: 51 failing: 0
+PASS     controls csf2           1.2s  controls: 17 outcomes claimed: 24 from candidates: 22 added: 2 failing: 0
+PASS     controls oscal          0.5s  components: 12 requirements: 36 in the catalogue: 36 open: 5 failing: 0
+PASS     controls obligations    0.7s  obligations 1.0.0 laws: 4 failing: 0
+PASS     controls exceptions     2.5s  OK every exception is owned, accepted and dated
+PASS     controls coverage       1.6s  10 techniques: covered 4, partial 4, gap 2 (recorded 2), failing 0
+PASS     build    policy         1.3s  OK policy tests pass under both engines
+PASS     build    api            1.6s  OK contracts meet the API standard; its tests pass under both engines
+PASS     build    realm          1.2s  OK sign-in decisions hold in identity/realm.json
+PASS     build    cloud          2.0s  OK cloud organisation follows the SRA layout and its own guardrails
+PASS     build    gate          35.8s  GATE PASSED
+PASS     build    ot             1.3s  OK OT zones and conduits: no conduit from an enterprise zone reaches the line
+PASS     build    aitools        0.9s  OK assistant tool policy: the model proposes, the policy decides
+PASS     build    sbom           0.1s  sbom: 5 checks, failing 0
+PASS     build    vulns         16.2s  vulns: 2 checks, failing 0
+PASS     build    toolchain     19.7s  19 of 19 pins hold
+PASS     live     identity       8.6s  OK rules: 10 failing: 0
+PASS     live     realm-live     4.1s  OK sign-in decisions hold in identity/.bench/live-realm.json
+PASS     live     authz          1.6s  OK rules: 3 failing: 0
+PASS     live     gateway        1.3s  gateway: 8 checks, failing 0
+PASS     live     secrets        2.2s  secrets: 6 checks, failing 0
+PASS     live     keys           2.0s  keys: 5 checks, failing 0
+PASS     live     dbcreds        1.9s  dbcreds: 5 checks, failing 0
+PASS     live     ai             1.0s  ai checks: 8 failing: 0
+NOT RUN  live     egress              needs sa-egress: sh egress/bench.sh up
+NOT RUN  live     segments            needs sa-dispatch: python3 network/apply.py up
+NOT RUN  live     signing             needs sa-registry: sh supply-chain/registry.sh up
+NOT RUN  live     deploygate          needs sa-registry: sh supply-chain/registry.sh up
+NOT RUN  live     restore             needs sa-backup-store: sh resilience/bench.sh up
+NOT RUN  live     platform            needs sa-k8s-control-plane: see platform/README.md
+NOT RUN  live     tenancy             needs sa-k8s-control-plane: see platform/README.md
+ran 38 of 45: pass 38  fail 0  not run 7 - a check that did not run is not a pass
