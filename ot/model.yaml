@@ -1,0 +1,49 @@
+# ot/model.yaml - one Kestrel Freight depot's sorting line as zones and
+# conduits. Kestrel Freight is fictional. A MODEL, NOT A PLANT: nothing
+# here talks to a controller. SL numbers are design targets, illustrative.
+model: 1.1.0
+zones:
+  platform:
+    name: Shipment platform, private zone
+    kind: enterprise
+    sl_target: 2
+    sl_achieved: 2
+    owner: platform-team
+  depot-office:
+    name: Depot office - warehouse system, scanners
+    kind: enterprise
+    sl_target: 2
+    sl_achieved: 2
+    owner: Depot Operations Lead
+  ot-boundary:
+    name: Depot OT boundary - the line's only door
+    kind: boundary
+    sl_target: 3
+    sl_achieved: 3
+    owner: Depot Operations Lead
+  line-control:
+    name: Sorting line control - conveyor controllers, line HMI
+    kind: control
+    sl_target: 2
+    sl_achieved: 1
+    owner: Depot Operations Lead
+    gap: {owner: Depot Operations Lead, until: "2026-12-31",
+          why: controllers below target until the line review}
+  line-safety:
+    name: Line safety system - emergency stops
+    kind: safety
+    sl_target: 3
+    sl_achieved: 3
+    owner: Depot Operations Lead
+conduits:
+  - {id: K01, from: platform, to: depot-office, carries: status + re-route file,
+     opened_by: platform, logged: true, owner: platform-team, isolate: platform-team}
+  - {id: K02, from: depot-office, to: ot-boundary, carries: sort plan + re-routes,
+     opened_by: depot-office, logged: true, owner: Depot Operations Lead,
+     isolate: Depot Operations Lead}
+  - {id: K03, from: ot-boundary, to: line-control, carries: sort plan (pulled),
+     opened_by: line-control, logged: true, owner: Depot Operations Lead,
+     isolate: Depot Operations Lead}
+  - {id: K04, from: line-control, to: ot-boundary, carries: line counts,
+     opened_by: line-control, logged: true, owner: Depot Operations Lead,
+     isolate: Depot Operations Lead}

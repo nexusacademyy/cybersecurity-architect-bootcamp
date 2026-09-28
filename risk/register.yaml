@@ -22,7 +22,7 @@ risks:
      controls: [C06], owner: Partner Manager}
   - {id: R07, title: Platform path to conveyor controllers, serves: [A6],
      threat: T, likelihood: low, impact: very-high, response: mitigate,
-     controls: [], planned: Section 18, owner: Depot Operations Lead}
+     controls: [C10], owner: Depot Operations Lead}
   - {id: R08, title: Legacy depot system stays another year, serves: [A2],
      threat: T, likelihood: low, impact: moderate, response: accept,
      controls: [C05], owner: Head of Operations,

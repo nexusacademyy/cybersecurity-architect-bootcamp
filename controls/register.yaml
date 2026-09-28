@@ -33,3 +33,8 @@ controls:
     name: Queue holds bookings in outages
     where: Event Queue
     serves: [A1]
+  - id: C10
+    name: OT conduits checked by policy
+    where: Depot OT boundary
+    serves: [A6]
+    status: designed, each depot builds it
