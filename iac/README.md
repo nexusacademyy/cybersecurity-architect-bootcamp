@@ -11,4 +11,9 @@ ever applied, and no cloud credentials exist on the bench (ADR-0013).
 
 ## Open
 
-- Draft 1 is versioned and encrypted, nothing more. Scanners come next.
+- Storage module draft 3: a confidential bucket gets its own key (key policy:
+  security-team administers, one service role uses), access logs go to the
+  log archive, old versions and unfinished uploads expire (D01, D02, D04).
+- The log archive bucket and the locked backup copies (D06) belong to the
+  log archive account's own code, which is not in this repository yet.
+- Account ids and role names in `envs/prod` are placeholders; nothing is applied.

@@ -2,26 +2,8 @@
 # The source file keeps the suppression and the team doing the work; this register
 # names the ROLE that answers for it, who accepted it, and when it ends.
 # accepted_by must own a risk in risk/register.yaml and must not be the proposer.
-register: 1.0.0
+register: 1.1.0
 exceptions:
-  - id: EX01
-    source: scanners/decisions.yaml#D01
-    what: customer managed key on the shipment document bucket
-    owner: Security Engineering Lead
-    accepted_by: Head of Operations
-    proposed_by: Security Architect
-    compensating: SSE-S3 encryption at rest
-    expires: 2026-12-31
-    reopen_if: key ownership is designed, or the bucket takes a new data class
-  - id: EX02
-    source: scanners/decisions.yaml#D02
-    what: access logging on the shipment document bucket
-    owner: Security Engineering Lead
-    accepted_by: Head of Operations
-    proposed_by: Security Architect
-    compensating: none until the central log store is built
-    expires: 2026-12-31
-    reopen_if: the log archive account exists
   - id: EX03
     source: scanners/decisions.yaml#D03
     what: cross-region replication
@@ -31,15 +13,6 @@ exceptions:
     compensating: versioning is on
     expires: 2026-12-31
     reopen_if: a recovery objective is set for shipment documents
-  - id: EX04
-    source: scanners/decisions.yaml#D04
-    what: lifecycle configuration
-    owner: Platform Engineering Lead
-    accepted_by: Head of Operations
-    proposed_by: Security Architect
-    compensating: none - no retention period is set yet
-    expires: 2026-12-31
-    reopen_if: a retention period is set for the bucket
   - id: EX05
     source: scanners/decisions.yaml#D05
     what: event notifications
@@ -49,15 +22,6 @@ exceptions:
     compensating: none - nothing consumes storage events yet
     expires: 2026-12-31
     reopen_if: a design element consumes storage events
-  - id: EX06
-    source: scanners/decisions.yaml#D06
-    what: MFA delete
-    owner: Platform Engineering Lead
-    accepted_by: Head of Operations
-    proposed_by: Security Architect
-    compensating: versioning is on
-    expires: 2026-12-31
-    reopen_if: backups are designed with deletion protection
   - id: EX07
     source: scanners/decisions.yaml#D07
     what: KICS reports no tags (false positive)

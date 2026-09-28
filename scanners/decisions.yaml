@@ -1,27 +1,10 @@
 # Kestrel Freight (FICTIONAL) - decisions on scanner findings for iac/.
 # One entry per GAP, not per scanner id. Each has an owner, a reason and
 # an expiry; on expiry the gate fails until someone decides again.
-# A FIX is not listed here - it is made in the code.
-version: 1.0.0
+# A FIX is not listed here - it is made in the code. D01, D02, D04, D06
+# were closed by storage module draft 3 (capstone, Section 23).
+version: 1.1.0
 decisions:
-  - id: D01
-    gap: customer managed key
-    ids: [CKV_AWS_145, AWS-0132]
-    decision: accept
-    owner: security-team
-    expires: 2026-12-31
-    reason: >-
-      SSE-S3 until key ownership is designed in Section 15. Decide it
-      with D02 - a log destination bucket cannot use SSE-KMS (AWS-0132).
-  - id: D02
-    gap: access logging
-    ids: [CKV_AWS_18, AWS-0089, f861041c]
-    decision: accept
-    owner: security-team
-    expires: 2026-12-31
-    reason: >-
-      The log destination belongs to the log architecture (Section 17,
-      log archive account in cloud/org.yaml). Decide it with D01.
   - id: D03
     gap: cross-region replication
     ids: [CKV_AWS_144]
@@ -29,13 +12,6 @@ decisions:
     owner: platform-team
     expires: 2026-12-31
     reason: No recovery objective is set yet; that is Section 17.
-  - id: D04
-    gap: lifecycle configuration
-    ids: [CKV2_AWS_61]
-    decision: accept
-    owner: platform-team
-    expires: 2026-12-31
-    reason: No retention period is set yet; that is Section 15.
   - id: D05
     gap: event notifications
     ids: [CKV2_AWS_62]
@@ -43,13 +19,6 @@ decisions:
     owner: security-team
     expires: 2026-12-31
     reason: No design element consumes storage events yet.
-  - id: D06
-    gap: MFA delete
-    ids: [c5b31ab9]
-    decision: accept
-    owner: platform-team
-    expires: 2026-12-31
-    reason: Versioning is on; deletion protection is decided with backups (Section 17).
   - id: D07
     gap: resource has no tags
     ids: [e38a8e0a]
