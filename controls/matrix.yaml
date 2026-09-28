@@ -20,4 +20,4 @@ rows:
   - {control: C10, nist: [AC-4, SC-7]}
   - {control: C11, nist: [SC-7, AC-4]}
   - {control: C12, nist: [AC-3, AC-6]}
-  - {control: C13, nist: [AU-2, AU-3, AU-12]}
+  - {control: C13, nist: [AU-2, AU-3, AU-12, AU-9, AU-11]}

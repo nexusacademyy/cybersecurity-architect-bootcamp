@@ -1,0 +1,36 @@
+# decisions/options/0036.yaml - Kestrel Freight (fictional).
+# Where do the assistant's decision records live in production? (open since ADR-0035)
+# Must-haves are yes/no with evidence. Costs are LEVELS with a basis - never a number
+# nobody measured. checks/options.py scores; it never adds anything up.
+decision: 0036
+question: Where the assistant's gateway records and OPA decision log are kept
+adr: decisions/0036-assistant-decision-log.md
+must:
+  M1: survives the assistant being rebuilt
+  M2: not administered by the team that runs the assistant (Section 17 rule)
+  M3: retention set per log class, with an owner
+  M4: ai/review.py can join the two logs there
+levels: [none, low, moderate, high]
+options:
+  - name: OPA console only
+    must: {M1: no, M2: no, M3: no, M4: yes}
+    evidence: bench.sh down removes the containers, and their logs with them
+  - name: Support team's own store
+    must: {M1: yes, M2: no, M3: yes, M4: yes}
+    evidence: the team that runs the assistant could edit its own record
+  - name: Central log architecture
+    must: {M1: yes, M2: yes, M3: yes, M4: yes}
+    evidence: log-archive sink + monitoring account, security-team (Section 17)
+    cost:
+      build: {level: moderate, basis: transport designed in Section 17, not built yet}
+      run: {level: low, basis: one more log class on a store already run}
+      people: {level: low, basis: security-team already owns log-archive}
+      exceptions: {level: none, basis: meets every must-have}
+  - name: Dedicated decision-log database
+    must: {M1: yes, M2: yes, M3: yes, M4: yes}
+    evidence: a new store run by security-team
+    cost:
+      build: {level: high, basis: new store and new transport}
+      run: {level: moderate, basis: one more store to patch, back up and restore-test}
+      people: {level: moderate, basis: a store nobody runs today needs an on-call owner}
+      exceptions: {level: none, basis: meets every must-have}
