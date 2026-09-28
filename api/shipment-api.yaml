@@ -1,6 +1,6 @@
 # api/shipment-api.yaml - Shipment API (fictional), checked against api/STANDARD.md
 openapi: 3.1.1
-info: {title: Kestrel Shipment API, version: 1.0.0}
+info: {title: Kestrel Shipment API, version: 1.1.0}
 servers:
   - url: https://api.kestrel.example
   - url: https://staging-api.kestrel.example
@@ -29,6 +29,16 @@ paths:
         "401": {description: no valid token}
         "403": {description: not your shipment}
         "429": {description: over the tracking limit}
+  /shipments/by-reference/{ref}:
+    get:
+      operationId: getShipmentByReference
+      x-kestrel-note: the customer's own order reference, looked up in their own shipments only
+      parameters:
+        - {name: ref, in: path, required: true, schema: {type: string}}
+      responses:
+        "200": {description: the shipment}
+        "401": {description: no valid token}
+        "403": {description: not your shipment}
   /bookings:
     post:
       operationId: createBooking
