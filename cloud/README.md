@@ -10,11 +10,16 @@ no cloud account was created, read or changed to build it.
 - The rules: `../policy/cloud/sra.rego` (package `kestrel.cloud`), checked
   against the AWS Security Reference Architecture account layout; tests in
   `../policy/cloud/sra_test.rego`.
-- `sh checks/cloud.sh` - the organisation under Conftest, the rules' tests
-  under both engines (ADR-0002).
+- `scps/` - the organisation's guardrails as service control policies:
+  deny-list, adapted from aws-samples/service-control-policy-examples (MIT-0,
+  commit 088df0b). Attached in `org.yaml`; rules `../policy/cloud/scp.rego`
+  (SCP01-SCP06), ADR-0039.
+- `sh checks/cloud.sh` - the organisation, then the SCPs against the
+  organisation and `iac/envs/`, then every rule's tests under both engines.
 
 ## Open
 - This file is a design. Whether the real organisation matches it is a
   question for the cloud's own inventory and config rules, which this
   course cannot record (Section 11, "Consoles We Cannot Record").
-- No service control policies are written here yet (Section 12).
+- The SCPs are never attached here. Their real effect is proven only in a
+  test organisation or OU, which this course cannot record.
