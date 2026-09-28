@@ -1,0 +1,123 @@
+# exceptions/register.yaml - Kestrel Freight (fictional). Every exception in one place.
+# The source file keeps the suppression and the team doing the work; this register
+# names the ROLE that answers for it, who accepted it, and when it ends.
+# accepted_by must own a risk in risk/register.yaml and must not be the proposer.
+register: 1.0.0
+exceptions:
+  - id: EX01
+    source: scanners/decisions.yaml#D01
+    what: customer managed key on the shipment document bucket
+    owner: Security Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: SSE-S3 encryption at rest
+    expires: 2026-12-31
+    reopen_if: key ownership is designed, or the bucket takes a new data class
+  - id: EX02
+    source: scanners/decisions.yaml#D02
+    what: access logging on the shipment document bucket
+    owner: Security Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: none until the central log store is built
+    expires: 2026-12-31
+    reopen_if: the log archive account exists
+  - id: EX03
+    source: scanners/decisions.yaml#D03
+    what: cross-region replication
+    owner: Platform Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: versioning is on
+    expires: 2026-12-31
+    reopen_if: a recovery objective is set for shipment documents
+  - id: EX04
+    source: scanners/decisions.yaml#D04
+    what: lifecycle configuration
+    owner: Platform Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: none - no retention period is set yet
+    expires: 2026-12-31
+    reopen_if: a retention period is set for the bucket
+  - id: EX05
+    source: scanners/decisions.yaml#D05
+    what: event notifications
+    owner: Security Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: none - nothing consumes storage events yet
+    expires: 2026-12-31
+    reopen_if: a design element consumes storage events
+  - id: EX06
+    source: scanners/decisions.yaml#D06
+    what: MFA delete
+    owner: Platform Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: versioning is on
+    expires: 2026-12-31
+    reopen_if: backups are designed with deletion protection
+  - id: EX07
+    source: scanners/decisions.yaml#D07
+    what: KICS reports no tags (false positive)
+    owner: Security Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: the plan JSON shows the tags
+    expires: 2027-03-31
+    reopen_if: the next KICS upgrade
+  - id: EX08
+    source: scanners/decisions.yaml#D08
+    what: IAM Access Analyzer (moved to cloud/)
+    owner: Security Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: an account-level control, owned in cloud/
+    expires: 2027-03-31
+    reopen_if: cloud/ drops the control
+  - id: EX09
+    source: supply-chain/grype.yaml#CVE-2026-82049
+    what: interpreter finding with no fix on this Python line
+    owner: Platform Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: none - counted by checks/vulns.py
+    expires: 2026-12-31
+    reopen_if: a fixed Python line in the base image
+  - id: EX10
+    source: coverage/map.yaml#T1685.002
+    what: no detection until the central log store exists
+    owner: Security Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: none - designed, not built
+    expires: 2026-12-31
+    reopen_if: the central log store is built
+  - id: EX11
+    source: coverage/map.yaml#T1486
+    what: encryption for ransom not detected
+    owner: Platform Engineering Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: recovery proven by checks/restore.py
+    expires: 2026-12-31
+    reopen_if: a restore test fails or goes overdue
+  - id: EX12
+    source: ot/model.yaml#line-control
+    what: line controllers below their target level
+    owner: Depot Operations Lead
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: the Depot OT boundary at its target level
+    expires: 2026-12-31
+    reopen_if: the line review, or a new conduit into the line
+  - id: EX13
+    source: risk/register.yaml#R08
+    what: legacy depot system stays another year
+    owner: Head of Operations
+    accepted_by: Head of Operations
+    proposed_by: Security Architect
+    compensating: control C05
+    expires: 2027-03-31
+    reopen_if: the legacy system is kept past its replacement date
