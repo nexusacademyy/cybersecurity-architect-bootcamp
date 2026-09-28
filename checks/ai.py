@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """checks/ai.py - the model tier as deployed must match ADR-0033. Reads Docker's own record
 of the bench (docker inspect), hashes the model file, and knocks on the gateway with no key."""
-import hashlib, json, subprocess, sys, urllib.error, urllib.request
+import datetime, hashlib, json, os, re, subprocess, sys, urllib.error, urllib.request
 lock = dict(l.split(":", 1) for l in open("ai/model.lock") if l[0] != "#")
 lock = {k.strip(): v.strip() for k, v in lock.items()}
 fails = 0
@@ -44,5 +44,12 @@ try:
 except urllib.error.HTTPError as e:
     code = e.code
 say(code == 401, f"AI07 gateway refuses a call with no key  HTTP {code}")
-print(f"ai checks: 7   failing: {fails}")
+inc = open("ai/INCIDENT.md").read() if os.path.exists("ai/INCIDENT.md") else ""
+m = re.search(r"switch last tested: (\d{4}-\d{2}-\d{2})", inc)
+log = [json.loads(l) for l in open("ai/.bench/audit.jsonl")] if os.path.exists("ai/.bench/audit.jsonl") else []
+offs = {e["time"][:10] for e in log if e.get("event") == "tools switch" and e.get("state") == "off"}
+age = (datetime.date.today() - datetime.date.fromisoformat(m[1])).days if m else None
+say(bool(m) and m[1] in offs and age <= 30,
+    f"AI08 switch test in ai/INCIDENT.md is on the log, within 30 days  {m[1] if m else 'none'}")
+print(f"ai checks: 8   failing: {fails}")
 sys.exit(1 if fails else 0)
