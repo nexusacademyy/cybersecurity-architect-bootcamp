@@ -2,7 +2,7 @@
 # An item FIRES when a design branch changes a path in its `when` list.
 # `check` is a script that must pass. `ask` is a question a person answers
 # in the branch's review record (review/records/). A conversation, not an audit.
-checklist: 1.1.0
+checklist: 1.2.0
 items:
   - id: RV01
     when: ["*"]
@@ -29,3 +29,6 @@ items:
     when: [exceptions/, scanners/decisions.yaml, supply-chain/grype.yaml]
     check: sh checks/exceptions.sh
     ask: Who accepted this exception, and did someone else propose it?
+  - id: RV08
+    when: [identity/, policy/identity/]
+    check: sh checks/realm.sh
