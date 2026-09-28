@@ -11,3 +11,4 @@
   ids; unset = still open. Checked by `checks/params.sh` (wrong parameter id, a value that is not
   one of the catalogue's choices). `checks/oscal.py` reads the catalogue as data (`about`, `show`,
   `resolved`, `params`); NIST's resolved MODERATE catalogue is pinned in `sources.conf` (Section 21).
+- `csf2/` - the same controls against NIST CSF 2.0 outcomes; see its README (Section 21).

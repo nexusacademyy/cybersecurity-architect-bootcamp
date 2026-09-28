@@ -1,0 +1,21 @@
+# controls/csf2/mapping.yaml - Kestrel Freight (fictional): which CSF 2.0 outcomes each control
+# serves. Candidates come from NIST's own SP 800-53 references (sp800-53-5.2.0.csv) through our
+# matrix; an outcome that is not a candidate must say why (because). Reviewed like code.
+csf: 2.0.0
+controls:
+  C01: [PR.AA-01, PR.AA-03]
+  C02: [PR.AA-01, PR.AA-03]
+  C03: [PR.DS-02, PR.AA-03]
+  C04: [PR.AA-01, PR.AA-03]
+  C05: [PR.AA-01]
+  C06: [PR.IR-01]
+  C07: [PR.DS-01]
+  C08: [PR.IR-03]
+  C10: [PR.IR-01]
+  C11: [PR.IR-01]
+  C12: [PR.AA-05]
+  C13: [PR.PS-04]
+because:
+  C08:
+    PR.IR-03: holding bookings through an outage is a resilience mechanism; NIST's reference
+      for PR.IR-03 names a whole family, not a control
