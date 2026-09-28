@@ -1,0 +1,495 @@
+{
+  "component-definition": {
+    "uuid": "ad20b16b-161f-554a-8fc8-c21efd53e838",
+    "metadata": {
+      "title": "Kestrel Freight (fictional) - security controls by component",
+      "last-modified": "2026-09-28T04:45:19Z",
+      "version": "1.0.0",
+      "oscal-version": "1.2.1"
+    },
+    "components": [
+      {
+        "uuid": "910c79a7-87c5-5d4a-b257-df7260519c7b",
+        "type": "service",
+        "title": "Customer Portal",
+        "description": "Kestrel Freight (fictional): Customer Portal.",
+        "control-implementations": [
+          {
+            "uuid": "1cc2597b-b314-5cca-971e-ef600f6ebaa7",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "baa5f2b0-b01c-5f54-a0b7-d07730d7a9e0",
+                "control-id": "ia-8",
+                "description": "C01 Customer login, OpenID Connect",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C01"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "42976aff-2f04-5104-a469-7cfdd1cbe467",
+        "type": "service",
+        "title": "Driver Gateway",
+        "description": "Kestrel Freight (fictional): Driver Gateway.",
+        "control-implementations": [
+          {
+            "uuid": "c5591fce-ea9a-5d0f-b6f4-e1374ccdb079",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "bcbe6557-7210-5d1a-81d0-d72aed304c02",
+                "control-id": "ia-3",
+                "description": "C02 Driver token + device certificate",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C02"
+                  }
+                ]
+              },
+              {
+                "uuid": "3661c22b-da3d-557c-8820-388385371177",
+                "control-id": "ia-5.2",
+                "description": "C02 Driver token + device certificate",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C02"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "2ba85a2e-852d-57ab-87d3-b5b6445e4b40",
+        "type": "service",
+        "title": "Dispatch Service",
+        "description": "Kestrel Freight (fictional): Dispatch Service.",
+        "control-implementations": [
+          {
+            "uuid": "024e58a5-56c0-5dad-bbea-581f665e5a4d",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "32ca7a5e-ef90-56c9-85fb-cbe6fa9252df",
+                "control-id": "sc-8",
+                "description": "C03 mTLS identity on internal calls",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C03"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "sc-08_odp",
+                    "values": [
+                      "confidentiality",
+                      "integrity"
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "a6b34fe9-8cce-54bd-b2f1-19c158c7a238",
+                "control-id": "sc-8.1",
+                "description": "C03 mTLS identity on internal calls",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C03"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "sc-08.01_odp",
+                    "values": [
+                      "prevent unauthorized disclosure of information",
+                      "detect changes to information"
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "2d7e470d-b7d4-54cf-92d7-4fe1d25632c2",
+                "control-id": "ia-9",
+                "description": "C03 mTLS identity on internal calls",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C03"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "ia-09_odp",
+                    "values": [
+                      "every internal service that calls another service (C03, ADR-0011)"
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "46324306-2649-5f60-91e7-43feb9a0e523",
+                "control-id": "si-7",
+                "description": "C07 Nightly status reconciliation",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C07"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "118b8e98-798f-5554-ac60-38dc49b78b4e",
+        "type": "service",
+        "title": "Partner Exchange",
+        "description": "Kestrel Freight (fictional): Partner Exchange.",
+        "control-implementations": [
+          {
+            "uuid": "2eb6fca1-8058-5653-ab00-24269c9ad7f2",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "5a549162-02cf-5eea-ad0c-5bef57a55aff",
+                "control-id": "ia-8",
+                "description": "C04 One certificate per partner, broker",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C04"
+                  }
+                ]
+              },
+              {
+                "uuid": "73526739-0238-557d-9f52-bf5f4ee4819d",
+                "control-id": "ac-2",
+                "description": "C04 One certificate per partner, broker",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C04"
+                  }
+                ]
+              },
+              {
+                "uuid": "12a1207a-e62e-53f1-bdc8-6b9dbff93ca3",
+                "control-id": "ia-5.2",
+                "description": "C05 An SSH key per depot",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C05"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "50db1beb-f20f-52f1-b77b-2deb93f2ac06",
+        "type": "service",
+        "title": "Egress Proxy",
+        "description": "Kestrel Freight (fictional): Egress Proxy.",
+        "control-implementations": [
+          {
+            "uuid": "779a0f51-d62d-56ae-b338-0b8d05053a07",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "e96abbd0-ac47-5c77-996a-1fa9e647b22a",
+                "control-id": "sc-7",
+                "description": "C06 Egress proxy, named endpoints only",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C06"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "sc-07_odp",
+                    "values": [
+                      "logically"
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "5ab98624-6010-5a56-abf8-fa9fd7db5c2e",
+                "control-id": "sc-7.5",
+                "description": "C06 Egress proxy, named endpoints only",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C06"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "sc-07.05_odp.01",
+                    "values": [
+                      "at managed interfaces"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "f048e1ba-37a8-5b04-9991-6046b5c127b0",
+        "type": "service",
+        "title": "Event Queue",
+        "description": "Kestrel Freight (fictional): Event Queue.",
+        "control-implementations": [
+          {
+            "uuid": "15b2e448-b269-5347-a558-4d2ddf040148",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "96f37583-8272-5a94-a795-27ea243589fc",
+                "control-id": "cp-10.2",
+                "description": "C08 Queue holds bookings in outages",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C08"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "116c5f80-71df-59c6-9247-aa9fa544333e",
+        "type": "service",
+        "title": "Depot OT boundary",
+        "description": "Kestrel Freight (fictional): Depot OT boundary.",
+        "control-implementations": [
+          {
+            "uuid": "1a7cb7ca-24fa-5b38-95b8-10b70acd35da",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "f6616b8c-b3cd-51fc-97ce-6b29c6278fa4",
+                "control-id": "ac-4",
+                "description": "C10 OT conduits checked by policy (designed, each depot builds it)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C10"
+                  }
+                ]
+              },
+              {
+                "uuid": "4bc39e9e-722f-50dd-a7d9-18db80bdf06b",
+                "control-id": "sc-7",
+                "description": "C10 OT conduits checked by policy (designed, each depot builds it)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C10"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "sc-07_odp",
+                    "values": [
+                      "logically"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "089b9e56-f875-56d8-8b3c-9b81b127e564",
+        "type": "service",
+        "title": "Support Assistant",
+        "description": "Kestrel Freight (fictional): Support Assistant.",
+        "control-implementations": [
+          {
+            "uuid": "b10020f1-1480-50eb-afe9-09194404a881",
+            "source": "trestle://catalogs/nist-800-53/catalog.json",
+            "description": "SP 800-53 Rev.5 5.2.0 ids from controls/matrix.yaml",
+            "implemented-requirements": [
+              {
+                "uuid": "a90da078-7d0b-571b-bb28-260783a19def",
+                "control-id": "sc-7",
+                "description": "C11 Local model behind a gateway (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C11"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "sc-07_odp",
+                    "values": [
+                      "logically"
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "076b42c8-a608-5352-ac43-3464f077e6fa",
+                "control-id": "ac-4",
+                "description": "C11 Local model behind a gateway (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C11"
+                  }
+                ]
+              },
+              {
+                "uuid": "723eb19d-60c2-5b22-97ad-49d389a2471c",
+                "control-id": "ac-3",
+                "description": "C12 Assistant tool calls decided by policy (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C12"
+                  }
+                ]
+              },
+              {
+                "uuid": "2c77d3b9-f443-5819-895c-546863aac397",
+                "control-id": "ac-6",
+                "description": "C12 Assistant tool calls decided by policy (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C12"
+                  }
+                ]
+              },
+              {
+                "uuid": "6d83496f-08d9-512d-b7b0-126945120c85",
+                "control-id": "au-2",
+                "description": "C13 Tool calls logged with decisions (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C13"
+                  }
+                ]
+              },
+              {
+                "uuid": "be043589-565b-5ae2-a1cc-53c57524d6dd",
+                "control-id": "au-3",
+                "description": "C13 Tool calls logged with decisions (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C13"
+                  }
+                ]
+              },
+              {
+                "uuid": "0154d07d-3b94-5e7b-9ed8-4d0dc33d731a",
+                "control-id": "au-12",
+                "description": "C13 Tool calls logged with decisions (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C13"
+                  }
+                ]
+              },
+              {
+                "uuid": "c934543f-4ac5-5981-9203-d0bda4cc0455",
+                "control-id": "au-9",
+                "description": "C13 Tool calls logged with decisions (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C13"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "au-09_odp",
+                    "values": [
+                      "the log architecture's own administrators, never a team that runs the workload"
+                    ]
+                  }
+                ]
+              },
+              {
+                "uuid": "177d5f17-d77f-53c1-9f38-107099ac66d0",
+                "control-id": "au-11",
+                "description": "C13 Tool calls logged with decisions (bench only)",
+                "props": [
+                  {
+                    "name": "kestrel-control",
+                    "ns": "https://kestrel.example/ns/oscal",
+                    "value": "C13"
+                  }
+                ],
+                "set-parameters": [
+                  {
+                    "param-id": "au-11_odp",
+                    "values": [
+                      "the period set per log class, with its owner, in the central log architecture"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
