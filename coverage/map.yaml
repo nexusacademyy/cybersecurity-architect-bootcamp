@@ -59,12 +59,16 @@ techniques:
     why: storage access logging switched off (scanner decision D02)
   - id: T1490
     why: backups deleted or made unusable before an incident
+    prevent: [resilience/store.conf]
+    d3fend: [D3-RD]
+    detect:
+      - {signal: store accepts deletes, or restore test overdue, source: backup store,
+         owner: platform-team, status: built, evidence: checks/restore.py}
   - id: T1486
     why: shipment data encrypted and held to ransom
+    d3fend: [D3-RD]
 gaps:
   - {id: T1685.002, owner: security-team, expires: 2026-12-31,
      reason: log architecture designed in this section; built in the capstone (D02)}
-  - {id: T1490, owner: platform-team, expires: 2026-12-31,
-     reason: restore test built in this section}
   - {id: T1486, owner: platform-team, expires: 2026-12-31,
-     reason: restore test built in this section}
+     reason: recovery proven by restore test; encryption itself not yet detected}
