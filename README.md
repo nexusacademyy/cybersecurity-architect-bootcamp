@@ -1,3 +1,11 @@
+> **Companion repository for the Udemy course
+> [Complete 2026 Cybersecurity Architect Career Bootcamp](https://www.udemy.com/course/complete-2026-cybersecurity-architect-career-bootcamp/).**
+> This is the `sa-arch-repo` the course builds lecture by lecture: models, decisions,
+> policies and the checks that prove them. The course handbooks and worksheets stay in the
+> lecture resources on Udemy. Found a problem with a file? [Open an issue](../../issues).
+
+---
+
 # sa-arch-repo: Kestrel Freight security architecture
 
 Kestrel Freight is a FICTIONAL freight company invented for this course.
